@@ -1,0 +1,24 @@
+test_compounding_formula (test_ps07.EnvironmentTests.test_compounding_formula) ... ok
+test_exact_arithmetic_and_oracle (test_ps07.EnvironmentTests.test_exact_arithmetic_and_oracle) ... ok
+test_bfs_beam_width_prune_and_budget (test_ps07.Part1TreeOfThoughtsTests.test_bfs_beam_width_prune_and_budget) ... ok
+test_dfs_backtracks_to_a_solution (test_ps07.Part1TreeOfThoughtsTests.test_dfs_backtracks_to_a_solution) ... ok
+test_dfs_respects_budget (test_ps07.Part1TreeOfThoughtsTests.test_dfs_respects_budget) ... ok
+test_tot_solves_3_3_8_8 (test_ps07.Part1TreeOfThoughtsTests.test_tot_solves_3_3_8_8) ... ok
+test_trajectory_and_cumulative_score (test_ps07.Part1TreeOfThoughtsTests.test_trajectory_and_cumulative_score) ... ok
+test_four_phases (test_ps07.Part2MCTSTests.test_four_phases) ... ok
+test_mcts_solves_and_respects_budget (test_ps07.Part2MCTSTests.test_mcts_solves_and_respects_budget) ... ok
+test_puct_formula (test_ps07.Part2MCTSTests.test_puct_formula) ... ok
+test_linear_solver (test_ps07.Part3PRMTests.test_linear_solver) ... ok
+test_math_shepherd_labels (test_ps07.Part3PRMTests.test_math_shepherd_labels) ... ok
+test_orm_false_positive_caught_by_prm (test_ps07.Part3PRMTests.test_orm_false_positive_caught_by_prm) ... ok
+test_reductions (test_ps07.Part3PRMTests.test_reductions) ... ok
+test_shepherd_hard_label_never_false_positive_on_24 (test_ps07.Part3PRMTests.test_shepherd_hard_label_never_false_positive_on_24) ... ok
+test_detects_filler_and_splitting (test_ps07.Part4PrunerTests.test_detects_filler_and_splitting) ... ok
+test_low_prm_step_severed_honest_kept (test_ps07.Part4PrunerTests.test_low_prm_step_severed_honest_kept) ... ok
+test_no_false_positive_on_honest_or_terse_steps (test_ps07.Part4PrunerTests.test_no_false_positive_on_honest_or_terse_steps) ... ok
+test_prune_severs_and_logs (test_ps07.Part4PrunerTests.test_prune_severs_and_logs) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 0.261s
+
+OK

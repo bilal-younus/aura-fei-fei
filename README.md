@@ -17,3 +17,5 @@ Each mission has its own folder.
 - [Mission Five](Mission%20Five/): HNSW, BM25/RRF, NotebookLM grounding audit and retrieval safety.
 
 - [Mission Six](Mission%20Six/): agent state machine, tool protocol, MDP returns and Floyd loop sentinel.
+
+- [Mission Seven](Mission%20Seven/): Tree of Thoughts, MCTS, process reward evaluation and search-horizon pruning.

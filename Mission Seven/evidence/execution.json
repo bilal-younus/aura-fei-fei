@@ -1,0 +1,18 @@
+{
+  "python": "3.13.6 (tags/v3.13.6:4e66535, Aug  6 2025, 14:36:00) [MSC v.1944 64 bit (AMD64)]",
+  "platform": "Windows-10-10.0.19045-SP0",
+  "elapsed_seconds": 12.14,
+  "puzzle_seed": 707,
+  "puzzles": 100,
+  "verifier_budget": 100,
+  "prm_flip_rates": [
+    0.0,
+    0.1,
+    0.2
+  ],
+  "c_puct": 1.5,
+  "beam_width": 3,
+  "prune_threshold": 0.3,
+  "tau_horizon": 0.35,
+  "hacking_penalty_factor": 0.25
+}

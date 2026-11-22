@@ -1,0 +1,24 @@
+Compounding risk of single-pass decoding, 1 - (1 - eps)^T:
+  eps = 0.01: T=10 -> 0.096, T=50 -> 0.395, T=100 -> 0.634
+  eps = 0.05: T=10 -> 0.401, T=50 -> 0.923, T=100 -> 0.994
+  eps = 0.10: T=10 -> 0.651, T=50 -> 0.995, T=100 -> 1.000
+
+100 solvable puzzles (seed 707), budget 100 verifier calls per search:
+  method           flip solved  wrong  none  calls  max | pruner: wrong severed, correct severed
+  System 1 greedy   0.0     7%    93%    0%    0.0    0 | 93/93, 0/7
+  ToT-BFS           0.0   100%     0%    0%   89.9  100 | 0/0, 0/100
+  ToT-DFS           0.0   100%     0%    0%   52.2   60 | 0/0, 0/100
+  MCTS (PUCT)       0.0    75%    25%    0%   44.2  100 | 25/25, 0/75
+  System 1 greedy   0.1     7%    93%    0%    0.0    0 | 93/93, 3/7
+  ToT-BFS           0.1    80%     0%   20%   92.3  100 | 0/0, 0/80
+  ToT-DFS           0.1    86%     0%   14%   65.3  100 | 0/0, 0/86
+  MCTS (PUCT)       0.1    71%    29%    0%   46.9  100 | 29/29, 13/71
+  System 1 greedy   0.2     7%    93%    0%    0.0    0 | 93/93, 3/7
+  ToT-BFS           0.2    46%     0%   54%   92.4  100 | 0/0, 0/46
+  ToT-DFS           0.2    65%     0%   35%   78.5  100 | 0/0, 0/65
+  MCTS (PUCT)       0.2    68%    32%    0%   48.0  100 | 32/32, 23/68
+
+Example (3, 3, 8, 8), flip 0.1:
+  System 1 greedy  3 | 3 | 8 | 8 -> 3 | 8 | (3*8) -> (3*8) | (3+8) -> ((3*8)+(3+8))  [= 35, 0 calls]
+  ToT-DFS          3 | 3 | 8 | 8 -> 3 | 8 | (8/3) -> 8 | (3-(8/3)) -> (8/(3-(8/3)))  [= 24, 38 calls]
+  MCTS (PUCT)      3 | 3 | 8 | 8 -> 3 | 8 | (8/3) -> 8 | (3-(8/3)) -> (8/(3-(8/3)))  [= 24, 47 calls]

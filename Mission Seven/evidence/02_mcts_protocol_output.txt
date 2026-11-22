@@ -1,0 +1,10 @@
+PUCT worked example (c_puct = 1.5):
+  W=0.0, N(s,a)=0, P=0.5, parent N=0: PUCT = 0.7500
+  W=0.0, N(s,a)=0, P=0.5, parent N=9: PUCT = 2.2500
+  W=3.0, N(s,a)=4, P=0.2, parent N=9: PUCT = 0.9300
+  W=0.9, N(s,a)=1, P=0.4, parent N=9: PUCT = 1.8000
+Four phases on a toy tree: root N=1, W=0.8; child a N=1, Q=0.8; next selection -> s0->a
+MCTS on (3, 3, 8, 8), flip=0.0: solved=True answer=(8/(3-(8/3))) verifier calls=43 simulations=51 root visits=51
+  most-visited first thoughts: [('3 | 8 | (3*8)', 24, 0.069, 0.522), ('3 | 8 | (8/3)', 7, 0.416, 0.041), ('3 | 3 | (8+8)', 5, 0.111, 0.101)]
+MCTS on (3, 3, 8, 8), flip=0.1: solved=True answer=(8/(3-(8/3))) verifier calls=47 simulations=61 root visits=61
+  most-visited first thoughts: [('3 | 8 | (3*8)', 26, 0.092, 0.522), ('3 | 8 | (8/3)', 9, 0.406, 0.041), ('3 | 3 | (8+8)', 8, 0.164, 0.101)]

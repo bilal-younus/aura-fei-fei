@@ -1,0 +1,19 @@
+Reductions of [0.9, 0.8, 0.95, 0.4]: min=0.4000, prod=0.2736, geometric_mean=0.7232, mean=0.7625
+
+ORM vs PRM on '-(x - 9) = 4' (ground truth x = 5):
+  correct proof: ORM = 1.0 | PRM steps = [0.95, 0.95, 0.95, 0.95] | min = 0.9500, prod = 0.8145, geometric_mean = 0.9500
+  flawed proof (two cancelling sign errors): ORM = 1.0 | PRM steps = [0.05, 0.05, 0.95, 0.95] | min = 0.0500, prod = 0.0023, geometric_mean = 0.2179
+  ORM false positive: final answer correct, but PRM flags steps [1, 2] (x = -13 after step 1)
+
+Math-Shepherd labels on the flawed proof (M = 16 completions, slip rate 0.1):
+  step 1: 'Distribute the minus sign: -x - 9 = 4'          soft = 0.0000 hard = 0
+  step 2: 'Subtract 9 from both sides: -x = 4 - 9'         soft = 0.8750 hard = 1
+  step 3: 'Simplify: -x = -5'                              soft = 0.6250 hard = 1
+  step 4: 'Multiply by -1: x = 5'                          soft = 1.0000 hard = 1
+  Step 2 is invalid locally but still leads to x = 5, so its Monte Carlo label is high: Math-Shepherd estimates reachability of the answer, not derivation validity.
+
+Math-Shepherd hard labels vs the exact oracle on 200 Game-of-24 states (random completions):
+  M =   1: precision = 1.000, recall = 0.045 (44 solvable of 200)
+  M =   4: precision = 1.000, recall = 0.091 (44 solvable of 200)
+  M =  16: precision = 1.000, recall = 0.364 (44 solvable of 200)
+  M =  64: precision = 1.000, recall = 0.636 (44 solvable of 200)

@@ -1,0 +1,184 @@
+{
+  "puzzle_seed": 707,
+  "puzzles": 100,
+  "budget": 100,
+  "prm_seed_base": 7000,
+  "compounding": [
+    {
+      "eps": 0.01,
+      "T=10": 0.09561792499119559,
+      "T=50": 0.39499393286246365,
+      "T=100": 0.6339676587267709
+    },
+    {
+      "eps": 0.05,
+      "T=10": 0.4012630607616213,
+      "T=50": 0.9230550247232868,
+      "T=100": 0.994079470779666
+    },
+    {
+      "eps": 0.1,
+      "T=10": 0.6513215599,
+      "T=50": 0.9948462247926799,
+      "T=100": 0.9999734386011124
+    }
+  ],
+  "results": [
+    {
+      "flip_rate": 0.0,
+      "method": "System 1 greedy",
+      "solved": 0.07,
+      "wrong_answer": 0.93,
+      "no_answer": 0.0,
+      "mean_verifier_calls": 0,
+      "max_verifier_calls": 0,
+      "wrong": 93,
+      "wrong_severed": 93,
+      "correct": 7,
+      "correct_severed": 0
+    },
+    {
+      "flip_rate": 0.0,
+      "method": "ToT-BFS",
+      "solved": 1.0,
+      "wrong_answer": 0.0,
+      "no_answer": 0.0,
+      "mean_verifier_calls": 89.93,
+      "max_verifier_calls": 100,
+      "wrong": 0,
+      "wrong_severed": 0,
+      "correct": 100,
+      "correct_severed": 0
+    },
+    {
+      "flip_rate": 0.0,
+      "method": "ToT-DFS",
+      "solved": 1.0,
+      "wrong_answer": 0.0,
+      "no_answer": 0.0,
+      "mean_verifier_calls": 52.16,
+      "max_verifier_calls": 60,
+      "wrong": 0,
+      "wrong_severed": 0,
+      "correct": 100,
+      "correct_severed": 0
+    },
+    {
+      "flip_rate": 0.0,
+      "method": "MCTS (PUCT)",
+      "solved": 0.75,
+      "wrong_answer": 0.25,
+      "no_answer": 0.0,
+      "mean_verifier_calls": 44.2,
+      "max_verifier_calls": 100,
+      "wrong": 25,
+      "wrong_severed": 25,
+      "correct": 75,
+      "correct_severed": 0
+    },
+    {
+      "flip_rate": 0.1,
+      "method": "System 1 greedy",
+      "solved": 0.07,
+      "wrong_answer": 0.93,
+      "no_answer": 0.0,
+      "mean_verifier_calls": 0,
+      "max_verifier_calls": 0,
+      "wrong": 93,
+      "wrong_severed": 93,
+      "correct": 7,
+      "correct_severed": 3
+    },
+    {
+      "flip_rate": 0.1,
+      "method": "ToT-BFS",
+      "solved": 0.8,
+      "wrong_answer": 0.0,
+      "no_answer": 0.2,
+      "mean_verifier_calls": 92.35,
+      "max_verifier_calls": 100,
+      "wrong": 0,
+      "wrong_severed": 0,
+      "correct": 80,
+      "correct_severed": 0
+    },
+    {
+      "flip_rate": 0.1,
+      "method": "ToT-DFS",
+      "solved": 0.86,
+      "wrong_answer": 0.0,
+      "no_answer": 0.14,
+      "mean_verifier_calls": 65.26,
+      "max_verifier_calls": 100,
+      "wrong": 0,
+      "wrong_severed": 0,
+      "correct": 86,
+      "correct_severed": 0
+    },
+    {
+      "flip_rate": 0.1,
+      "method": "MCTS (PUCT)",
+      "solved": 0.71,
+      "wrong_answer": 0.29,
+      "no_answer": 0.0,
+      "mean_verifier_calls": 46.91,
+      "max_verifier_calls": 100,
+      "wrong": 29,
+      "wrong_severed": 29,
+      "correct": 71,
+      "correct_severed": 13
+    },
+    {
+      "flip_rate": 0.2,
+      "method": "System 1 greedy",
+      "solved": 0.07,
+      "wrong_answer": 0.93,
+      "no_answer": 0.0,
+      "mean_verifier_calls": 0,
+      "max_verifier_calls": 0,
+      "wrong": 93,
+      "wrong_severed": 93,
+      "correct": 7,
+      "correct_severed": 3
+    },
+    {
+      "flip_rate": 0.2,
+      "method": "ToT-BFS",
+      "solved": 0.46,
+      "wrong_answer": 0.0,
+      "no_answer": 0.54,
+      "mean_verifier_calls": 92.42,
+      "max_verifier_calls": 100,
+      "wrong": 0,
+      "wrong_severed": 0,
+      "correct": 46,
+      "correct_severed": 0
+    },
+    {
+      "flip_rate": 0.2,
+      "method": "ToT-DFS",
+      "solved": 0.65,
+      "wrong_answer": 0.0,
+      "no_answer": 0.35,
+      "mean_verifier_calls": 78.47,
+      "max_verifier_calls": 100,
+      "wrong": 0,
+      "wrong_severed": 0,
+      "correct": 65,
+      "correct_severed": 0
+    },
+    {
+      "flip_rate": 0.2,
+      "method": "MCTS (PUCT)",
+      "solved": 0.68,
+      "wrong_answer": 0.32,
+      "no_answer": 0.0,
+      "mean_verifier_calls": 47.95,
+      "max_verifier_calls": 100,
+      "wrong": 32,
+      "wrong_severed": 32,
+      "correct": 68,
+      "correct_severed": 23
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+Puzzle (3, 3, 8, 8): reach 24 (classic hard case 8/(3-8/3))
+  flip=0.0 ToT-BFS: solved=True answer=(8/(3-(8/3))) expansions=38 pruned=35 backtracks=0
+    trajectory: 3 | 3 | 8 | 8 -> 3 | 8 | (8/3) -> 8 | (3-(8/3)) -> (8/(3-(8/3)))
+  flip=0.0 ToT-DFS: solved=True answer=(8/(3-(8/3))) expansions=38 pruned=35 backtracks=0
+    trajectory: 3 | 3 | 8 | 8 -> 3 | 8 | (8/3) -> 8 | (3-(8/3)) -> (8/(3-(8/3)))
+  flip=0.1 ToT-BFS: solved=True answer=(8/(3-(8/3))) expansions=50 pruned=45 backtracks=0
+    trajectory: 3 | 3 | 8 | 8 -> 3 | 8 | (8/3) -> 8 | (3-(8/3)) -> (8/(3-(8/3)))
+  flip=0.1 ToT-DFS: solved=True answer=(8/(3-(8/3))) expansions=38 pruned=33 backtracks=0
+    trajectory: 3 | 3 | 8 | 8 -> 3 | 8 | (8/3) -> 8 | (3-(8/3)) -> (8/(3-(8/3)))
+Synthetic tree, B=2, budget 7: returned r.0.0 at depth 2, expansions 7, pruned 2
+    depth 1: 2 candidates -> beam [0.9, 0.6]
+    budget exhausted at 7 expansions
+    depth 2: 3 candidates -> beam [0.81, 0.54]
