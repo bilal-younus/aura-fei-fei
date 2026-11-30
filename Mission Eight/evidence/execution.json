@@ -1,0 +1,23 @@
+{
+  "python": "3.13.6 (tags/v3.13.6:4e66535, Aug  6 2025, 14:36:00) [MSC v.1944 64 bit (AMD64)]",
+  "platform": "Windows-10-10.0.19045-SP0",
+  "elapsed_seconds": 2.93,
+  "tool_latency_seconds": 0.05,
+  "token_model": {
+    "L0": 500,
+    "L_step": 40,
+    "L_obs": 80
+  },
+  "omega": 3,
+  "max_trials": 6,
+  "token_budget": 600,
+  "tau_warn": 0.7,
+  "flush_fraction": 0.5,
+  "gamma": 0.99,
+  "alphas": [
+    1.0,
+    1.0,
+    1.0
+  ],
+  "trust_threshold": 0.75
+}

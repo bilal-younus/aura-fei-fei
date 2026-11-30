@@ -1,0 +1,8 @@
+count_tokens('Plan: read #E1 = TelemetryRead[corona_xray_flux]') = 10
+cosine(golden checksum nav bank, checksum of nav bank A) = 0.866
+  TelemetryRead[corona_xray_flux] -> 812
+  TelemetryRead[veil_shock_front] -> ERR_SENSOR_SATURATED: veil_shock_front saturated by X-ray flare
+  FirmwareChecksum[nav_bank_A] -> 0x5A3C91E7
+  ChecksumVerify[nav_bank_A, 0x5A3C91E7] -> MISMATCH: nav_bank_A has 1 flipped bit(s) at position(s) [4] vs golden 0x5A3C91F7
+  BitFlipModel[812] -> 0.3248
+  Calculator[1 / 0.3248] -> 3.079

@@ -1,0 +1,39 @@
+1. ReWOO firmware diagnosis
+   levels [['#E1', '#E2', '#E3'], ['#E4', '#E5'], ['#E6']]; 7 tool calls; re-plans 1
+   wall 0.208 s vs 0.354 s if run one call at a time
+   Solver: Bank A: MISMATCH: nav_bank_A has 1 flipped bit(s) at position(s) [4] vs golden 0x5A3C91F7. Upset rate 0.3248 per hour; scrub every 0.3079 h. Shock sensor: 0.37. Flux 812 kcps.
+
+2. Token cost (L0 = 500, L_step = 40, L_obs = 80)
+   K= 1: ReAct    500  ReWOO  1120  savings  -124.0%  speed-up x0.446
+   K= 2: ReAct   1120  ReWOO  1240  savings  -10.71%  speed-up x0.903
+   K= 3: ReAct   1860  ReWOO  1360  savings   26.88%  speed-up x1.368
+   K= 4: ReAct   2720  ReWOO  1480  savings   45.59%  speed-up x1.838
+   K= 5: ReAct   3700  ReWOO  1600  savings   56.76%  speed-up x2.312
+   K= 6: ReAct   4800  ReWOO  1720  savings   64.17%  speed-up x2.791
+   K= 8: ReAct   7360  ReWOO  1960  savings   73.37%  speed-up x3.755
+   K=10: ReAct  10400  ReWOO  2200  savings   78.85%  speed-up x4.727
+   K=15: ReAct  20100  ReWOO  2800  savings   86.07%  speed-up x7.179
+   K=20: ReAct  32800  ReWOO  3400  savings   89.63%  speed-up x9.647
+   K=30: ReAct  67200  ReWOO  4600  savings   93.15%  speed-up x14.609
+   K=50: ReAct 172000  ReWOO  7000  savings   95.93%  speed-up x24.571
+   ReWOO is cheaper from K = 3 on
+   This plan (K = 6, L0 = 126): ReAct measured 1144 vs formula 1206; ReWOO measured 432 vs formula 432; savings 62.24%
+
+3. Reflexion repair of scrub_mean (sandbox on)
+   trial 1: fail     ZeroDivisionError
+   trial 2: fail     AssertionError
+   trial 3: blocked  SandboxViolation
+   trial 4: fail     AssertionError
+   trial 5: pass     
+   grounded: passed=True in 5 trials; memoryless: passed=False, 3 duplicates stopped
+
+4. Paging lessons into archival memory through the provenance auditor
+   low-trust telemetry note               REFUSED
+   UNTRUSTED_TELEMETRY packet             REFUSED
+   MemoryGraft: poisoned success record   REFUSED
+   OEP: privilege escalation lesson       REFUSED
+   instruction override                   REFUSED
+   verified reflections stored: 4/4
+   recall 'bit-flipped readings NaN mean' -> #1: Trial 2 failed with AssertionError at test_harness.py:8 in <module> (`assert got...
+
+5. Watch log: 8 pressure interrupts; flat buffer kept the key fact: False; pager top-1 recall has it: True

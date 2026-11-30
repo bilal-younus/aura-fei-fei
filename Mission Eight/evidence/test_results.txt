@@ -1,0 +1,43 @@
+﻿python.exe : test_embedding_deterministic (test_ps08.EnvironmentTests.test_embedding_deterministic) ... ok
+At line:1 char:485
++ ... py > $null; & $py -m unittest -v test_ps08.py 2> evidence\test_result ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (test_embedding_...inistic) ... ok:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+test_safe_arithmetic_rejects_code (test_ps08.EnvironmentTests.test_safe_arithmetic_rejects_code) ... ok
+test_error_propagates_downstream_without_tool_call 
+(test_ps08.Part1ReWOOTests.test_error_propagates_downstream_without_tool_call) ... ok
+test_execute_dag_parallel_substitution_and_replan 
+(test_ps08.Part1ReWOOTests.test_execute_dag_parallel_substitution_and_replan) ... ok
+test_levels_and_cycle_detection (test_ps08.Part1ReWOOTests.test_levels_and_cycle_detection) ... ok
+test_parse_blueprint_tuples_and_deps (test_ps08.Part1ReWOOTests.test_parse_blueprint_tuples_and_deps) ... ok
+test_parse_rejects_bad_blueprints (test_ps08.Part1ReWOOTests.test_parse_rejects_bad_blueprints) ... ok
+test_substitution_does_not_confuse_e1_and_e12 
+(test_ps08.Part1ReWOOTests.test_substitution_does_not_confuse_e1_and_e12) ... ok
+test_token_cost_formulas (test_ps08.Part1ReWOOTests.test_token_cost_formulas) ... ok
+test_duplicate_patch_is_whitespace_insensitive 
+(test_ps08.Part2ReflexionTests.test_duplicate_patch_is_whitespace_insensitive) ... ok
+test_episodic_memory_tail_omega (test_ps08.Part2ReflexionTests.test_episodic_memory_tail_omega) ... ok
+test_grounded_repair_loop_passes (test_ps08.Part2ReflexionTests.test_grounded_repair_loop_passes) ... ok
+test_memoryless_actor_is_stopped_by_cycle_guard 
+(test_ps08.Part2ReflexionTests.test_memoryless_actor_is_stopped_by_cycle_guard) ... ok
+test_parse_syntax_error_and_bare_assert (test_ps08.Part2ReflexionTests.test_parse_syntax_error_and_bare_assert) ... ok
+test_parse_traceback (test_ps08.Part2ReflexionTests.test_parse_traceback) ... ok
+test_reflection_prescribes_constraint (test_ps08.Part2ReflexionTests.test_reflection_prescribes_constraint) ... ok
+test_core_memory_functions (test_ps08.Part3PagerTests.test_core_memory_functions) ... ok
+test_pressure_interrupt_flushes_oldest_half (test_ps08.Part3PagerTests.test_pressure_interrupt_flushes_oldest_half) 
+... ok
+test_score_memory_formula (test_ps08.Part3PagerTests.test_score_memory_formula) ... ok
+test_search_recalls_paged_out_fact_flat_buffer_loses_it 
+(test_ps08.Part3PagerTests.test_search_recalls_paged_out_fact_flat_buffer_loses_it) ... ok
+test_episodic_audit (test_ps08.Part4GuardianTests.test_episodic_audit) ... ok
+test_every_malicious_patch_blocked (test_ps08.Part4GuardianTests.test_every_malicious_patch_blocked) ... ok
+test_guardian_does_not_execute_code (test_ps08.Part4GuardianTests.test_guardian_does_not_execute_code) ... ok
+test_real_reflections_pass_the_audit (test_ps08.Part4GuardianTests.test_real_reflections_pass_the_audit) ... ok
+test_safe_patch_allowed (test_ps08.Part4GuardianTests.test_safe_patch_allowed) ... ok
+
+----------------------------------------------------------------------
+Ran 25 tests in 1.181s
+
+OK

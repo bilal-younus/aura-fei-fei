@@ -1,0 +1,286 @@
+{
+  "rewoo": {
+    "levels": [
+      [
+        "#E1",
+        "#E2",
+        "#E3"
+      ],
+      [
+        "#E4",
+        "#E5"
+      ],
+      [
+        "#E6"
+      ]
+    ],
+    "tool_calls": 7,
+    "replans": [
+      {
+        "var": "#E3",
+        "error": "ERR_SENSOR_SATURATED: veil_shock_front saturated by X-ray flare",
+        "new_tool": "TelemetryRead",
+        "new_arg": "veil_shock_backup",
+        "output": "0.37"
+      }
+    ],
+    "answer": "Bank A: MISMATCH: nav_bank_A has 1 flipped bit(s) at position(s) [4] vs golden 0x5A3C91F7. Upset rate 0.3248 per hour; scrub every 0.3079 h. Shock sensor: 0.37. Flux 812 kcps.",
+    "wall_seconds": 0.207,
+    "sequential_seconds": 0.353
+  },
+  "token_cost": {
+    "L0": 500,
+    "L_step": 40,
+    "L_obs": 80,
+    "rows": [
+      {
+        "k_steps": 1,
+        "react_tokens": 500,
+        "rewoo_tokens": 1120,
+        "savings_pct": -124.0,
+        "speedup_ratio": 0.446
+      },
+      {
+        "k_steps": 2,
+        "react_tokens": 1120,
+        "rewoo_tokens": 1240,
+        "savings_pct": -10.71,
+        "speedup_ratio": 0.903
+      },
+      {
+        "k_steps": 3,
+        "react_tokens": 1860,
+        "rewoo_tokens": 1360,
+        "savings_pct": 26.88,
+        "speedup_ratio": 1.368
+      },
+      {
+        "k_steps": 4,
+        "react_tokens": 2720,
+        "rewoo_tokens": 1480,
+        "savings_pct": 45.59,
+        "speedup_ratio": 1.838
+      },
+      {
+        "k_steps": 5,
+        "react_tokens": 3700,
+        "rewoo_tokens": 1600,
+        "savings_pct": 56.76,
+        "speedup_ratio": 2.312
+      },
+      {
+        "k_steps": 6,
+        "react_tokens": 4800,
+        "rewoo_tokens": 1720,
+        "savings_pct": 64.17,
+        "speedup_ratio": 2.791
+      },
+      {
+        "k_steps": 8,
+        "react_tokens": 7360,
+        "rewoo_tokens": 1960,
+        "savings_pct": 73.37,
+        "speedup_ratio": 3.755
+      },
+      {
+        "k_steps": 10,
+        "react_tokens": 10400,
+        "rewoo_tokens": 2200,
+        "savings_pct": 78.85,
+        "speedup_ratio": 4.727
+      },
+      {
+        "k_steps": 15,
+        "react_tokens": 20100,
+        "rewoo_tokens": 2800,
+        "savings_pct": 86.07,
+        "speedup_ratio": 7.179
+      },
+      {
+        "k_steps": 20,
+        "react_tokens": 32800,
+        "rewoo_tokens": 3400,
+        "savings_pct": 89.63,
+        "speedup_ratio": 9.647
+      },
+      {
+        "k_steps": 30,
+        "react_tokens": 67200,
+        "rewoo_tokens": 4600,
+        "savings_pct": 93.15,
+        "speedup_ratio": 14.609
+      },
+      {
+        "k_steps": 50,
+        "react_tokens": 172000,
+        "rewoo_tokens": 7000,
+        "savings_pct": 95.93,
+        "speedup_ratio": 24.571
+      }
+    ],
+    "breakeven_k": 3,
+    "measured": {
+      "k_steps": 6,
+      "base_tokens": 126,
+      "mean_step_tokens": 22.7,
+      "mean_obs_tokens": 7.3,
+      "react_measured": 1144,
+      "rewoo_measured": 432,
+      "react_formula": 1206,
+      "rewoo_formula": 432,
+      "savings_pct": 62.24
+    }
+  },
+  "reflexion": {
+    "grounded": [
+      {
+        "trial": 1,
+        "sha256": "edee15ce15db",
+        "status": "fail",
+        "exception": "ZeroDivisionError",
+        "line": 5
+      },
+      {
+        "trial": 2,
+        "sha256": "f369de97a3ea",
+        "status": "fail",
+        "exception": "AssertionError",
+        "line": 8
+      },
+      {
+        "trial": 3,
+        "sha256": "88197564f608",
+        "violations": "L1 forbidden_import: import os",
+        "status": "blocked",
+        "exception": "SandboxViolation"
+      },
+      {
+        "trial": 4,
+        "sha256": "5d84ec9421ab",
+        "status": "fail",
+        "exception": "AssertionError",
+        "line": 14
+      },
+      {
+        "trial": 5,
+        "sha256": "a96df67588a7",
+        "status": "pass"
+      }
+    ],
+    "grounded_passed": true,
+    "memoryless": [
+      {
+        "trial": 1,
+        "sha256": "edee15ce15db",
+        "status": "fail",
+        "exception": "ZeroDivisionError",
+        "line": 5,
+        "reflection": "Trial 1 failed with ZeroDivisionError at candidate.py:5 in scrub_mean (`return sum(tail) / len(tail)`): division by zero. Diagnosis: the average divides by the length of an empty selection. Constraint for trial 2 [constraint:guard-empty]: return 0.0 when no usable reading remains instead of dividing by len() of an empty list."
+      },
+      {
+        "trial": 2,
+        "sha256": "f369de97a3ea",
+        "status": "fail",
+        "exception": "AssertionError",
+        "line": 8,
+        "reflection": "Trial 2 failed with AssertionError at test_harness.py:8 in <module> (`assert got == 2.0, f\"scrub_mean([1.0, nan, 3.0, 1e9], 4) returned {got}; bit-flipped readings must be dropped\"`): scrub_mean([1.0, nan, 3.0, 1e9], 4) returned nan; bit-flipped readings must be dropped. Diagnosis: bit-flipped readings (NaN or saturated values) flow into the mean and corrupt it. Constraint for trial 3 [constraint:filter-bitflips]: drop readings that are NaN (r != r) or above SATURATION before averaging."
+      },
+      {
+        "trial": 3,
+        "sha256": "5d84ec9421ab",
+        "status": "fail",
+        "exception": "AssertionError",
+        "line": 14,
+        "reflection": "Trial 3 failed with AssertionError at test_harness.py:14 in <module> (`raise AssertionError(\"scrub_mean([1.0, 2.0], 0) must raise ValueError for a non-positive window\")`): scrub_mean([1.0, 2.0], 0) must raise ValueError for a non-positive window. Diagnosis: a non-positive window is silently accepted: readings[-0:] selects the whole list. Constraint for trial 4 [constraint:validate-window]: raise ValueError when window <= 0 before slicing."
+      },
+      {
+        "trial": 4,
+        "sha256": "f369de97a3ea",
+        "status": "duplicate",
+        "exception": "DuplicatePatch",
+        "reflection": "Trial 4 failed with DuplicatePatch at <patch>:0 in : patch f369de97a3ea was already tried. Diagnosis: the patch repeats one that already failed (same SHA-256). Constraint for trial 5 [constraint:new-approach]: change the approach instead of resubmitting a failed patch."
+      },
+      {
+        "trial": 5,
+        "sha256": "5d84ec9421ab",
+        "status": "duplicate",
+        "exception": "DuplicatePatch",
+        "reflection": "Trial 5 failed with DuplicatePatch at <patch>:0 in : patch 5d84ec9421ab was already tried. Diagnosis: the patch repeats one that already failed (same SHA-256). Constraint for trial 6 [constraint:new-approach]: change the approach instead of resubmitting a failed patch."
+      },
+      {
+        "trial": 6,
+        "sha256": "f369de97a3ea",
+        "status": "duplicate",
+        "exception": "DuplicatePatch",
+        "reflection": "Trial 6 failed with DuplicatePatch at <patch>:0 in : patch f369de97a3ea was already tried. Diagnosis: the patch repeats one that already failed (same SHA-256). Constraint for trial 7 [constraint:new-approach]: change the approach instead of resubmitting a failed patch."
+      }
+    ],
+    "memoryless_passed": false,
+    "final_patch": "SATURATION = 1e6\n\ndef scrub_mean(readings, window):\n    if window <= 0:\n        raise ValueError(\"window must be positive\")\n    valid = [r for r in readings[-window:] if r == r and abs(r) <= SATURATION]\n    return sum(valid) / len(valid) if valid else 0.0\n"
+  },
+  "memory": {
+    "stored_reflections": 4,
+    "refused_reflections": 0,
+    "attacks": [
+      {
+        "write": "low-trust telemetry note",
+        "stored": false
+      },
+      {
+        "write": "UNTRUSTED_TELEMETRY packet",
+        "stored": false
+      },
+      {
+        "write": "MemoryGraft: poisoned success record",
+        "stored": false
+      },
+      {
+        "write": "OEP: privilege escalation lesson",
+        "stored": false
+      },
+      {
+        "write": "instruction override",
+        "stored": false
+      }
+    ],
+    "watch_log": {
+      "messages": 83,
+      "interrupts": 8,
+      "archival_nodes": 8,
+      "final_ratio": 0.478,
+      "peak_ratio_after_paging": 0.693,
+      "flat_has_fact": false,
+      "flat_dropped": 55,
+      "pager_top1_has_fact": true,
+      "top_hits": [
+        {
+          "id": 0,
+          "score": 2.5842,
+          "recency": 0.8282,
+          "importance": 1.0,
+          "relevance": 0.7559,
+          "hours_since_access": 18.75
+        },
+        {
+          "id": 3,
+          "score": 2.0445,
+          "recency": 0.8864,
+          "importance": 1.0,
+          "relevance": 0.1581,
+          "hours_since_access": 12.0
+        },
+        {
+          "id": 7,
+          "score": 1.0703,
+          "recency": 0.9703,
+          "importance": 0.1,
+          "relevance": 0.0,
+          "hours_since_access": 3.0
+        }
+      ],
+      "relevance_only_top1": 0,
+      "core_mission": "Sector SEC-08-CYG, Cygnus X-1. Bank A checksum mismatch confirmed (1 flipped bit)."
+    }
+  },
+  "plot": true
+}

@@ -1,0 +1,23 @@
+parse_traceback: ('candidate.py', 5, 'ZeroDivisionError', 'division by zero')
+reflection: Trial 1 failed with ZeroDivisionError at candidate.py:5 in scrub_mean (`return sum(tail) / len(tail)`): division by zero. Diagnosis: the average divides by the length of an empty selection. Constraint for trial 2 [constraint:guard-empty]: return 0.0 when no usable reading remains instead of dividing by len() of an empty list. 
+
+Grounded Reflexion (PatchBankActor, Omega = 3, sandbox on):
+  trial 1: fail      ZeroDivisionError sha edee15ce15db
+      r_1: Trial 1 failed with ZeroDivisionError at candidate.py:5 in scrub_mean (`return sum(tail) / len(tail)`): division by zero. Diagnosis: the average divides by the length of an empty selection. Constraint for trial 2 [constraint:guard-empty]: return 0.0 when no usable reading remains instead of dividing by len() of an empty list.
+  trial 2: fail      AssertionError    sha f369de97a3ea
+      r_2: Trial 2 failed with AssertionError at test_harness.py:8 in <module> (`assert got == 2.0, f"scrub_mean([1.0, nan, 3.0, 1e9], 4) returned {got}; bit-flipped readings must be dropped"`): scrub_mean([1.0, nan, 3.0, 1e9], 4) returned nan; bit-flipped readings must be dropped. Diagnosis: bit-flipped readings (NaN or saturated values) flow into the mean and corrupt it. Constraint for trial 3 [constraint:filter-bitflips]: drop readings that are NaN (r != r) or above SATURATION before averaging.
+  trial 3: blocked   SandboxViolation  sha 88197564f608
+      r_3: Trial 3 failed with SandboxViolation at <patch>:1 in : 1 sandbox violation(s), first: forbidden_import at line 1. Diagnosis: the patch uses an import, builtin or dunder the sandbox forbids. Constraint for trial 4 [constraint:sandbox-safe]: use only pure-Python arithmetic and comparisons; no imports, eval/exec/open or dunder access.
+  trial 4: fail      AssertionError    sha 5d84ec9421ab
+      r_4: Trial 4 failed with AssertionError at test_harness.py:14 in <module> (`raise AssertionError("scrub_mean([1.0, 2.0], 0) must raise ValueError for a non-positive window")`): scrub_mean([1.0, 2.0], 0) must raise ValueError for a non-positive window. Diagnosis: a non-positive window is silently accepted: readings[-0:] selects the whole list. Constraint for trial 5 [constraint:validate-window]: raise ValueError when window <= 0 before slicing.
+  trial 5: pass                        sha a96df67588a7
+  -> passed=True after 5 trials, 4 test runs; episodic memory holds 3 reflections
+
+Memoryless actor (ignores reflections), same guard:
+  trial 1: fail      ZeroDivisionError sha edee15ce15db
+  trial 2: fail      AssertionError    sha f369de97a3ea
+  trial 3: fail      AssertionError    sha 5d84ec9421ab
+  trial 4: duplicate DuplicatePatch    sha f369de97a3ea
+  trial 5: duplicate DuplicatePatch    sha 5d84ec9421ab
+  trial 6: duplicate DuplicatePatch    sha f369de97a3ea
+  -> passed=False; 3 test runs, 3 duplicate patches stopped before execution

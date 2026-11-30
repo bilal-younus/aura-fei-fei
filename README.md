@@ -18,4 +18,6 @@ Each mission has its own folder.
 
 - [Mission Six](Mission%20Six/): agent state machine, tool protocol, MDP returns and Floyd loop sentinel.
 
-- [Mission Seven](Mission%20Seven/): Tree of Thoughts, MCTS, process reward evaluation and search-horizon pruning.
+- [Mission Seven](Mission%20Seven/): Tree-of-Thoughts, MCTS with PUCT, process reward models and the Event Horizon reward-hacking pruner.
+
+- [Mission Eight](Mission%20Eight/): ReWOO DAG planning, Reflexion traceback repair, MemGPT virtual context paging and the AST sandbox memory sentinel.

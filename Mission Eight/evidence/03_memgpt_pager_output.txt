@@ -1,0 +1,20 @@
+S(m, q) components with gamma = 0.99: 24 h -> recency 0.7857 | 100 h -> 0.366
+
+Tri-factor ranking, query 'nav bank scrub flux' at t = 100 h:
+  relevance only (0, 0, 1)   scores [0.7071, 0.4743, -0.189] -> top memory #0
+  recency only (1, 0, 0)     scores [0.366, 0.9044, 0.99] -> top memory #2
+  importance only (0, 1, 0)  scores [0.2, 1.0, 0.1] -> top memory #1
+  tri-factor (1, 1, 1)       scores [1.2731, 2.3787, 0.901] -> top memory #1
+
+Streamed 83 messages into a 600-token main context (tau_warn = 0.70).
+  interrupt at t= 4.50 h: ratio 0.718 -> 0.427, flushed 9 messages into summary node #0
+  interrupt at t= 6.75 h: ratio 0.727 -> 0.427, flushed 9 messages into summary node #1
+  interrupt at t= 9.00 h: ratio 0.72 -> 0.42, flushed 9 messages into summary node #2
+  ... 8 interrupts, 8 archival summary nodes, final usage 0.478 of budget, never above 0.693
+
+Flat append-only buffer: dropped 55 oldest messages; key fact still in context: False
+Pager archival_memory_search('What is the golden checksum of nav bank A?'):
+  #0  S=2.5842 (rec 0.8282, imp 1.00, rel 0.7559, dt 18.75 h)  Summary of 9 messages (t=0.00-2.00 h): user: Captain: entering the Veil Nebula shock front...
+  #3  S=2.0445 (rec 0.8864, imp 1.00, rel 0.1581, dt 12.0 h)  Summary of 9 messages (t=6.75-8.75 h): assistant: Routine heartbeat 25: corona flux 815 kc...
+  #7  S=1.0703 (rec 0.9703, imp 0.10, rel 0.0000, dt 3.0 h)  Summary of 9 messages (t=15.75-17.75 h): assistant: Routine heartbeat 60: corona flux 820 ...
+core memory [mission]: Sector SEC-08-CYG, Cygnus X-1. Bank A checksum mismatch confirmed (1 flipped bit).

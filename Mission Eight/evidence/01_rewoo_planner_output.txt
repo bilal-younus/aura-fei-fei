@@ -1,0 +1,30 @@
+Parsed ReWOO blueprint:
+  #E1 = TelemetryRead[corona_xray_flux]  deps=[]
+  #E2 = FirmwareChecksum[nav_bank_A]  deps=[]
+  #E3 = TelemetryRead[veil_shock_front]  deps=[]
+  #E4 = BitFlipModel[#E1]  deps=['#E1']
+  #E5 = ChecksumVerify[nav_bank_A, #E2]  deps=['#E2']
+  #E6 = Calculator[0.1 / #E4]  deps=['#E4']
+Topological levels: [['#E1', '#E2', '#E3'], ['#E4', '#E5'], ['#E6']]
+
+Worker execution (0.05 s per tool call): wall 0.207 s vs sequential 0.353 s over 7 calls
+  L0 #E1 TelemetryRead[corona_xray_flux] -> 812
+  L0 #E2 FirmwareChecksum[nav_bank_A] -> 0x5A3C91E7
+  L0 #E3 TelemetryRead[veil_shock_front] -> ERR_SENSOR_SATURATED: veil_shock_front saturated by X-ray flare
+  L0 #E3 TelemetryRead[veil_shock_backup] -> 0.37 (re-plan 1)
+  L1 #E4 BitFlipModel[812] -> 0.3248
+  L1 #E5 ChecksumVerify[nav_bank_A, 0x5A3C91E7] -> MISMATCH: nav_bank_A has 1 flipped bit(s) at position(s) [4] vs golden 0x5A3C91F7
+  L2 #E6 Calculator[0.1 / 0.3248] -> 0.3079
+Solver: Bank A: MISMATCH: nav_bank_A has 1 flipped bit(s) at position(s) [4] vs golden 0x5A3C91F7. Upset rate 0.3248 per hour; scrub every 0.3079 h. Shock sensor: 0.37. Flux 812 kcps.
+
+Without re-planning: failed evidence ['#E3'] -> ERR_SENSOR_SATURATED: veil_shock_front saturated by X-ray flare
+
+Token cost, L0 = 500, L_step = 40, L_obs = 80:
+    K    ReAct    ReWOO  savings %  speed-up
+    1      500     1120     -124.0     0.446
+    2     1120     1240     -10.71     0.903
+    3     1860     1360      26.88     1.368
+    5     3700     1600      56.76     2.312
+   10    10400     2200      78.85     4.727
+   20    32800     3400      89.63     9.647
+   50   172000     7000      95.93    24.571
