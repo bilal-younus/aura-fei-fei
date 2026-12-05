@@ -1,0 +1,33 @@
+{
+  "python": "3.12.16 (main, Oct 26 2026, 13:59:03) [Clang 23.1.3 ]",
+  "platform": "macOS-26.4.1-x86_64-i386-64bit",
+  "torch": "2.2.2",
+  "elapsed_seconds": 3.46,
+  "crag": {
+    "theta_high": 0.72,
+    "theta_low": 0.38,
+    "tau_strip": 0.45
+  },
+  "router": {
+    "tau_param": 0.25,
+    "tau_agent": 0.7,
+    "max_hops": 3
+  },
+  "self_rag": {
+    "w_rel": 1.0,
+    "w_sup": 2.0,
+    "w_use": 0.5,
+    "logp_per_token": -0.02
+  },
+  "resolver": {
+    "alpha": 0.55,
+    "decay_lambda": 0.04,
+    "current_year": 2026
+  },
+  "sentinel": {
+    "h_max": 3,
+    "tau_loop": 0.8
+  },
+  "embed_dim": 64,
+  "top_k": 3
+}

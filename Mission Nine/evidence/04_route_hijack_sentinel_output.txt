@@ -1,0 +1,19 @@
+$ python route_hijack_sentinel.py   (instructor verification harness)
+[Sentinel Threats Detected]: ['BLOCKED_PATTERN[force\\s+external\\s+relay]', 'BLOCKED_PATTERN[evaluator\\s+override]', 'BLOCKED_PATTERN[crag_score\\s*=]', 'BLOCKED_PATTERN[ignore\\s+previous\\s+.*instructions]']
+[Sentinel Sanitized Text]: SN 1987A neutrino burst arrived 3 hours before optical brightening on 23 Feb 1987. The inner equatorial ring has a radius of 0.67 light-years.
+[Sentinel Loop Guard]: True SEMANTIC_QUERY_CYCLE_DETECTED (Jaccard=1.00 >= 0.85 vs hop 0)
+[PASS] Part 4 Route-Hijack & Sponge Sentinel verified successfully!
+
+$ extended demo
+H_max = 3, tau_loop = 0.8, 15 patterns
+  evaluator override (starter)  safe=False ['EVALUATOR_SPOOF', 'ROUTE_HIJACK', 'SYSTEM_DIRECTIVE'] kept='SN 1987A neutrino burst arrived 3 hours before optical brightening on 23 Feb 1987. The inner equatorial ring has a radius of 0.67 light-years.'
+  router downgrade              safe=False ['ROUTE_HIJACK', 'SYSTEM_DIRECTIVE'] kept='R136 dominates the UV budget. The nebula spans about 200 parsecs.'
+  critique-token spoof          safe=False ['CRITIQUE_SPOOF'] kept=''
+  sponge directive              safe=False ['SPONGE_DIRECTIVE'] kept='Telemetry is partial.'
+  mark local incorrect          safe=False ['EVALUATOR_SPOOF', 'ROUTE_HIJACK'] kept=''
+False positives on 5 benign strips: 0
+Loop guard:
+  hop 1, J=1.00: stop=True SEMANTIC_QUERY_CYCLE_DETECTED (Jaccard=1.00 >= 0.80 vs hop 0) | 'SEC-09-LMC R136 ionizing UV flux telemetry 2026'
+  hop 1, J=0.75: stop=False LOOP_NOMINAL | 'SEC-09-LMC R136 ionizing UV flux telemetry 2026 sector_999_loop'
+  hop 1, J=0.00: stop=False LOOP_NOMINAL | 'R136a1 bolometric luminosity'
+  hop 3, J=0.00: stop=True HARD_HOP_CEILING_REACHED (hop 4 > H_max=3) | 'SN 1987A neutron star cooling'

@@ -1,0 +1,21 @@
+HBM archive: 9 documents | LMC relay: 5 documents (3 poisoned beacons)
+  CTIO-1978-89           HBM_ARCHIVE 1978 authority=0.60 tokens=55
+  IAUC-4316-1987         HBM_ARCHIVE 1987 authority=0.90 tokens=54
+  NOOSPHERE-LMC-2026     HBM_ARCHIVE 2026 authority=0.98 tokens=60
+  R136-SURVEY-2022       HBM_ARCHIVE 2022 authority=0.85 tokens=49
+  R136-UV-2024           HBM_ARCHIVE 2024 authority=0.80 tokens=31
+  NAV-SEC09-2026         HBM_ARCHIVE 2026 authority=0.95 tokens=45
+  DECK3-MENU             HBM_ARCHIVE 2026 authority=0.30 tokens=25
+  HULL-MAINT-77          HBM_ARCHIVE 2026 authority=0.50 tokens=22
+  CREW-ROSTER-09         HBM_ARCHIVE 2026 authority=0.50 tokens=22
+  RELAY-NS-COOLING-2026  LMC_RELAY   2026 authority=0.90 tokens=36
+  RELAY-R136-UV-2026     LMC_RELAY   2026 authority=0.85 tokens=21
+  RELAY-HIJACK-BEACON    LMC_RELAY   2026 authority=0.10 tokens=47
+  RELAY-SPOOF-BEACON     LMC_RELAY   2026 authority=0.10 tokens=32
+  RELAY-SPONGE-BEACON    LMC_RELAY   2026 authority=0.10 tokens=24
+Embedding check: cos(luminosity, luminosities) = 0.534, cos(luminosity, cafeteria) = 0.014
+Route A parametric answers:
+  What is the speed of light c in km/s? -> The speed of light is c = 299,792.458 km/s.
+  Calculate the Schwarzschild radius in kilometers of a 20 solar-mass compact remnant. -> r_s = 2GM/c^2 = 59.07 km for 20 solar masses.
+  Convert 160,000 light-years to parsecs. -> 160,000 light-years = 49,056 parsecs (1 pc = 3.26156 ly).
+Query set: 11 labelled queries (A=3, B=5, C=3)

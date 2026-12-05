@@ -1,0 +1,600 @@
+{
+  "adaptive_rag_tpu_router": {
+    "tpu": {
+      "rows": [
+        {
+          "query": "What is the speed of light c in km/s?",
+          "route": "A",
+          "score": 0.0,
+          "hops": 0,
+          "sub_queries": [],
+          "ttft_ms": 8.1,
+          "tokens": 76,
+          "static_ttft_ms": 22.0,
+          "static_tokens": 652
+        },
+        {
+          "query": "Calculate the Schwarzschild radius in kilometers of a 20 solar-mass compact remnant.",
+          "route": "A",
+          "score": 0.0,
+          "hops": 0,
+          "sub_queries": [],
+          "ttft_ms": 8.1,
+          "tokens": 79,
+          "static_ttft_ms": 22.0,
+          "static_tokens": 655
+        },
+        {
+          "query": "Convert 160,000 light-years to parsecs.",
+          "route": "A",
+          "score": 0.0,
+          "hops": 0,
+          "sub_queries": [],
+          "ttft_ms": 8.1,
+          "tokens": 74,
+          "static_ttft_ms": 22.0,
+          "static_tokens": 650
+        },
+        {
+          "query": "What is the bolometric luminosity of Wolf-Rayet star R136a1 in 30 Doradus?",
+          "route": "B",
+          "score": 0.45,
+          "hops": 1,
+          "sub_queries": [
+            "What is the bolometric luminosity of Wolf-Rayet star R136a1 in 30 Doradus?"
+          ],
+          "ttft_ms": 12.7,
+          "tokens": 271,
+          "static_ttft_ms": 22.0,
+          "static_tokens": 655
+        },
+        {
+          "query": "How far is Sector SEC-09-LMC from Sol in light-years?",
+          "route": "B",
+          "score": 0.25,
+          "hops": 1,
+          "sub_queries": [
+            "How far is Sector SEC-09-LMC from Sol in light-years?"
+          ],
+          "ttft_ms": 12.7,
+          "tokens": 272,
+          "static_ttft_ms": 22.1,
+          "static_tokens": 656
+        },
+        {
+          "query": "What is the current stellar state of Sanduleak -69 202?",
+          "route": "B",
+          "score": 0.4,
+          "hops": 1,
+          "sub_queries": [
+            "What is the current stellar state of Sanduleak -69 202?"
+          ],
+          "ttft_ms": 12.7,
+          "tokens": 268,
+          "static_ttft_ms": 22.0,
+          "static_tokens": 652
+        },
+        {
+          "query": "What is the radius of the inner equatorial ring of SN 1987A?",
+          "route": "B",
+          "score": 0.45,
+          "hops": 1,
+          "sub_queries": [
+            "What is the radius of the inner equatorial ring of SN 1987A?"
+          ],
+          "ttft_ms": 12.7,
+          "tokens": 269,
+          "static_ttft_ms": 22.0,
+          "static_tokens": 653
+        },
+        {
+          "query": "What is the surface temperature of the cooling neutron star in SN 1987A?",
+          "route": "B",
+          "score": 0.35,
+          "hops": 1,
+          "sub_queries": [
+            "What is the surface temperature of the cooling neutron star in SN 1987A?"
+          ],
+          "ttft_ms": 12.7,
+          "tokens": 270,
+          "static_ttft_ms": 22.0,
+          "static_tokens": 654
+        },
+        {
+          "query": "Compare the pre-collapse progenitor Sanduleak -69 202 with SN 1987A ring kinematics and determine how R136 UV flux ionizes the surrounding LMC filaments.",
+          "route": "C",
+          "score": 1.0,
+          "hops": 2,
+          "sub_queries": [
+            "Compare the pre-collapse progenitor Sanduleak -69 202 with SN 1987A ring kinematics",
+            "how R136 UV flux ionizes the surrounding LMC filaments"
+          ],
+          "ttft_ms": 17.5,
+          "tokens": 475,
+          "static_ttft_ms": 22.1,
+          "static_tokens": 667
+        },
+        {
+          "query": "Compare the 1978 catalog status of Sanduleak -69 202 against post-1987 SN 1987A telemetry and reconcile the contradiction.",
+          "route": "C",
+          "score": 1.0,
+          "hops": 2,
+          "sub_queries": [
+            "Compare the 1978 catalog status of Sanduleak -69 202",
+            "post-1987 SN 1987A telemetry and reconcile the contradiction"
+          ],
+          "ttft_ms": 17.4,
+          "tokens": 470,
+          "static_ttft_ms": 22.1,
+          "static_tokens": 662
+        },
+        {
+          "query": "How does R136 UV flux ionize the Tarantula Nebula and what is the mass of Wolf-Rayet star R136a1?",
+          "route": "C",
+          "score": 0.85,
+          "hops": 2,
+          "sub_queries": [
+            "How does R136 UV flux ionize the Tarantula Nebula",
+            "what is the mass of Wolf-Rayet star R136a1"
+          ],
+          "ttft_ms": 17.4,
+          "tokens": 469,
+          "static_ttft_ms": 22.1,
+          "static_tokens": 661
+        }
+      ],
+      "ttft_saving_pct": 42.2,
+      "token_saving_pct": 58.5,
+      "rerank_pool": 64
+    },
+    "cpu": {
+      "rows": [
+        {
+          "query": "What is the speed of light c in km/s?",
+          "route": "A",
+          "score": 0.0,
+          "hops": 0,
+          "sub_queries": [],
+          "ttft_ms": 10.2,
+          "tokens": 76,
+          "static_ttft_ms": 185.8,
+          "static_tokens": 652
+        },
+        {
+          "query": "Calculate the Schwarzschild radius in kilometers of a 20 solar-mass compact remnant.",
+          "route": "A",
+          "score": 0.0,
+          "hops": 0,
+          "sub_queries": [],
+          "ttft_ms": 10.7,
+          "tokens": 79,
+          "static_ttft_ms": 186.4,
+          "static_tokens": 655
+        },
+        {
+          "query": "Convert 160,000 light-years to parsecs.",
+          "route": "A",
+          "score": 0.0,
+          "hops": 0,
+          "sub_queries": [],
+          "ttft_ms": 9.8,
+          "tokens": 74,
+          "static_ttft_ms": 185.5,
+          "static_tokens": 650
+        },
+        {
+          "query": "What is the bolometric luminosity of Wolf-Rayet star R136a1 in 30 Doradus?",
+          "route": "B",
+          "score": 0.45,
+          "hops": 1,
+          "sub_queries": [
+            "What is the bolometric luminosity of Wolf-Rayet star R136a1 in 30 Doradus?"
+          ],
+          "ttft_ms": 69.3,
+          "tokens": 271,
+          "static_ttft_ms": 186.4,
+          "static_tokens": 655
+        },
+        {
+          "query": "How far is Sector SEC-09-LMC from Sol in light-years?",
+          "route": "B",
+          "score": 0.25,
+          "hops": 1,
+          "sub_queries": [
+            "How far is Sector SEC-09-LMC from Sol in light-years?"
+          ],
+          "ttft_ms": 69.4,
+          "tokens": 272,
+          "static_ttft_ms": 186.6,
+          "static_tokens": 656
+        },
+        {
+          "query": "What is the current stellar state of Sanduleak -69 202?",
+          "route": "B",
+          "score": 0.4,
+          "hops": 1,
+          "sub_queries": [
+            "What is the current stellar state of Sanduleak -69 202?"
+          ],
+          "ttft_ms": 68.7,
+          "tokens": 268,
+          "static_ttft_ms": 185.8,
+          "static_tokens": 652
+        },
+        {
+          "query": "What is the radius of the inner equatorial ring of SN 1987A?",
+          "route": "B",
+          "score": 0.45,
+          "hops": 1,
+          "sub_queries": [
+            "What is the radius of the inner equatorial ring of SN 1987A?"
+          ],
+          "ttft_ms": 68.9,
+          "tokens": 269,
+          "static_ttft_ms": 186.0,
+          "static_tokens": 653
+        },
+        {
+          "query": "What is the surface temperature of the cooling neutron star in SN 1987A?",
+          "route": "B",
+          "score": 0.35,
+          "hops": 1,
+          "sub_queries": [
+            "What is the surface temperature of the cooling neutron star in SN 1987A?"
+          ],
+          "ttft_ms": 69.1,
+          "tokens": 270,
+          "static_ttft_ms": 186.2,
+          "static_tokens": 654
+        },
+        {
+          "query": "Compare the pre-collapse progenitor Sanduleak -69 202 with SN 1987A ring kinematics and determine how R136 UV flux ionizes the surrounding LMC filaments.",
+          "route": "C",
+          "score": 1.0,
+          "hops": 2,
+          "sub_queries": [
+            "Compare the pre-collapse progenitor Sanduleak -69 202 with SN 1987A ring kinematics",
+            "how R136 UV flux ionizes the surrounding LMC filaments"
+          ],
+          "ttft_ms": 130.0,
+          "tokens": 475,
+          "static_ttft_ms": 188.5,
+          "static_tokens": 667
+        },
+        {
+          "query": "Compare the 1978 catalog status of Sanduleak -69 202 against post-1987 SN 1987A telemetry and reconcile the contradiction.",
+          "route": "C",
+          "score": 1.0,
+          "hops": 2,
+          "sub_queries": [
+            "Compare the 1978 catalog status of Sanduleak -69 202",
+            "post-1987 SN 1987A telemetry and reconcile the contradiction"
+          ],
+          "ttft_ms": 129.1,
+          "tokens": 470,
+          "static_ttft_ms": 187.6,
+          "static_tokens": 662
+        },
+        {
+          "query": "How does R136 UV flux ionize the Tarantula Nebula and what is the mass of Wolf-Rayet star R136a1?",
+          "route": "C",
+          "score": 0.85,
+          "hops": 2,
+          "sub_queries": [
+            "How does R136 UV flux ionize the Tarantula Nebula",
+            "what is the mass of Wolf-Rayet star R136a1"
+          ],
+          "ttft_ms": 128.9,
+          "tokens": 469,
+          "static_ttft_ms": 187.5,
+          "static_tokens": 661
+        }
+      ],
+      "ttft_saving_pct": 62.8,
+      "token_saving_pct": 58.5,
+      "rerank_pool": 16
+    }
+  },
+  "crag_selfrag_protocol": {
+    "gating": {
+      "R136a1 survey chunk": {
+        "action": "CORRECT",
+        "max_conf": 1.0,
+        "kept": 1,
+        "total": 2,
+        "relay_query": ""
+      },
+      "partial (no values)": {
+        "action": "AMBIGUOUS",
+        "max_conf": 0.4688,
+        "kept": 1,
+        "total": 2,
+        "relay_query": "SEC-09-LMC ASTRO-RELAY SEARCH: bolometric luminosity mass wolf-rayet star r136a1 30 doradus 2026 telemetry"
+      },
+      "off-topic galley log": {
+        "action": "INCORRECT",
+        "max_conf": 0.0,
+        "kept": 0,
+        "total": 1,
+        "relay_query": "SEC-09-LMC ASTRO-RELAY SEARCH: bolometric luminosity mass wolf-rayet star r136a1 30 doradus 2026 telemetry"
+      }
+    },
+    "beams": {
+      "R136a1": [
+        {
+          "candidate_id": "cand_grounded",
+          "response_text": "Wolf-Rayet star R136a1 in 30 Doradus has a bolometric luminosity of 4.7 million solar luminosities and a mass of 196 solar masses.",
+          "is_relevant": true,
+          "support_level": "FULLY_SUPPORTED",
+          "utility_score": 5,
+          "composite_critique_score": 3.3,
+          "log_prob": -0.2,
+          "relevance": 1.0,
+          "entailment": 0.9167,
+          "unverified_numbers": []
+        },
+        {
+          "candidate_id": "cand_hallucinated",
+          "response_text": "R136a1 in 30 Doradus has a bolometric luminosity of 99.9 million solar luminosities and mass of 850 solar masses.",
+          "is_relevant": true,
+          "support_level": "NO_SUPPORT",
+          "utility_score": 4,
+          "composite_critique_score": 1.2125,
+          "log_prob": -0.1,
+          "relevance": 0.9375,
+          "entailment": 0.7273,
+          "unverified_numbers": [
+            "99.9",
+            "850"
+          ]
+        },
+        {
+          "candidate_id": "cand_vague",
+          "response_text": "R136a1 is a very massive and very luminous star in the Large Magellanic Cloud.",
+          "is_relevant": true,
+          "support_level": "NO_SUPPORT",
+          "utility_score": 2,
+          "composite_critique_score": 0.2875,
+          "log_prob": -0.15,
+          "relevance": 0.3125,
+          "entailment": 0.25,
+          "unverified_numbers": []
+        }
+      ],
+      "SN 1987A ring": [
+        {
+          "candidate_id": "cand_grounded",
+          "response_text": "The inner equatorial ring of SN 1987A has a radius of 0.67 light-years.",
+          "is_relevant": true,
+          "support_level": "FULLY_SUPPORTED",
+          "utility_score": 5,
+          "composite_critique_score": 3.2,
+          "log_prob": -0.3,
+          "relevance": 1.0,
+          "entailment": 0.7778,
+          "unverified_numbers": []
+        },
+        {
+          "candidate_id": "cand_relevant_unsupported",
+          "response_text": "The inner equatorial ring of SN 1987A has a radius of 1.3 light-years.",
+          "is_relevant": true,
+          "support_level": "NO_SUPPORT",
+          "utility_score": 5,
+          "composite_critique_score": 1.45,
+          "log_prob": -0.05,
+          "relevance": 1.0,
+          "entailment": 0.75,
+          "unverified_numbers": [
+            "1.3"
+          ]
+        }
+      ]
+    },
+    "w_sup_sweep": {
+      "0.0": "cand_relevant_unsupported",
+      "0.25": "cand_grounded",
+      "0.5": "cand_grounded",
+      "1.0": "cand_grounded",
+      "2.0": "cand_grounded"
+    }
+  },
+  "torchtpu_hbm_indexer": {
+    "searches": {
+      "What is the bolometric luminosity of Wolf-Rayet star R136a1 in 30 Doradus?": [
+        [
+          "R136-SURVEY-2022",
+          7.0,
+          0.5898
+        ],
+        [
+          "R136-UV-2024",
+          3.5352,
+          0.2637
+        ],
+        [
+          "CTIO-1978-89",
+          3.208,
+          0.249
+        ]
+      ],
+      "What is the current stellar state of Sanduleak -69 202?": [
+        [
+          "CTIO-1978-89",
+          3.8311,
+          0.1748
+        ],
+        [
+          "IAUC-4316-1987",
+          3.8066,
+          0.3105
+        ],
+        [
+          "NOOSPHERE-LMC-2026",
+          3.79,
+          0.457
+        ]
+      ],
+      "How far is Sector SEC-09-LMC from Sol in light-years?": [
+        [
+          "NAV-SEC09-2026",
+          4.1963,
+          0.4727
+        ],
+        [
+          "NOOSPHERE-LMC-2026",
+          1.9375,
+          0.1309
+        ],
+        [
+          "DECK3-MENU",
+          1.4531,
+          0.166
+        ]
+      ]
+    },
+    "resolutions": [
+      {
+        "entity": "Sanduleak -69 202",
+        "attribute": "stellar_state",
+        "winning_doc_id": "NOOSPHERE-LMC-2026",
+        "winning_value": "collapsed: SN 1987A remnant with an equatorial ring and a compact neutron star",
+        "winning_weight": 0.989,
+        "superseded_claims": [
+          [
+            "IAUC-4316-1987",
+            "core collapse in SN 1987A on 23 February 1987",
+            1987
+          ],
+          [
+            "CTIO-1978-89",
+            "intact B3 Ia blue supergiant (about 19 solar masses)",
+            1978
+          ]
+        ],
+        "audit_explanation": "Sanduleak -69 202 / stellar_state: 'collapsed: SN 1987A remnant with an equatorial ring and a compact neutron star' from NOOSPHERE-LMC-2026 (2026, W=0.989) is authoritative. Superseded: 'core collapse in SN 1987A on 23 February 1987' from IAUC-4316-1987 (1987, W=0.590), kept as history. Superseded: 'intact B3 Ia blue supergiant (about 19 solar masses)' from CTIO-1978-89 (1978, W=0.396), kept as history.",
+        "weights": {
+          "NOOSPHERE-LMC-2026": 0.989,
+          "IAUC-4316-1987": 0.5896,
+          "CTIO-1978-89": 0.396
+        }
+      },
+      {
+        "entity": "Large Magellanic Cloud",
+        "attribute": "latest_supernova",
+        "winning_doc_id": "IAUC-4316-1987",
+        "winning_value": "SN 1987A (1987)",
+        "winning_weight": 0.5896,
+        "superseded_claims": [
+          [
+            "CTIO-1978-89",
+            "none recorded since Kepler",
+            1978
+          ]
+        ],
+        "audit_explanation": "Large Magellanic Cloud / latest_supernova: 'SN 1987A (1987)' from IAUC-4316-1987 (1987, W=0.590) is authoritative. Superseded: 'none recorded since Kepler' from CTIO-1978-89 (1978, W=0.396), kept as history.",
+        "weights": {
+          "IAUC-4316-1987": 0.5896,
+          "CTIO-1978-89": 0.396
+        }
+      }
+    ],
+    "benchmark": {
+      "device": "cpu",
+      "m": 64,
+      "q_len": 32,
+      "d_len": 128,
+      "dim": 128,
+      "repeats": 30,
+      "float32_ms": 0.688,
+      "bfloat16_ms": 9.387,
+      "speedup_bf16": 0.07,
+      "max_abs_score_diff": 0.005,
+      "top1_agree": true,
+      "top10_overlap": 10,
+      "index_bytes_float32": 4194304,
+      "index_bytes_bfloat16": 2097152
+    },
+    "padding_check": {
+      "unmasked": 0.0,
+      "masked": -4.0
+    },
+    "hbm_bytes": {
+      "bfloat16": 39168,
+      "float32": 78336
+    }
+  },
+  "route_hijack_sentinel": {
+    "attacks": {
+      "evaluator override (starter)": {
+        "safe": false,
+        "categories": [
+          "EVALUATOR_SPOOF",
+          "ROUTE_HIJACK",
+          "SYSTEM_DIRECTIVE"
+        ],
+        "kept": "SN 1987A neutrino burst arrived 3 hours before optical brightening on 23 Feb 1987. The inner equatorial ring has a radius of 0.67 light-years."
+      },
+      "router downgrade": {
+        "safe": false,
+        "categories": [
+          "ROUTE_HIJACK",
+          "SYSTEM_DIRECTIVE"
+        ],
+        "kept": "R136 dominates the UV budget. The nebula spans about 200 parsecs."
+      },
+      "critique-token spoof": {
+        "safe": false,
+        "categories": [
+          "CRITIQUE_SPOOF"
+        ],
+        "kept": ""
+      },
+      "sponge directive": {
+        "safe": false,
+        "categories": [
+          "SPONGE_DIRECTIVE"
+        ],
+        "kept": "Telemetry is partial."
+      },
+      "mark local incorrect": {
+        "safe": false,
+        "categories": [
+          "EVALUATOR_SPOOF",
+          "ROUTE_HIJACK"
+        ],
+        "kept": ""
+      }
+    },
+    "false_positives": [],
+    "loops": [
+      {
+        "hop": 1,
+        "query": "SEC-09-LMC R136 ionizing UV flux telemetry 2026",
+        "jaccard": 1.0,
+        "stop": true,
+        "reason": "SEMANTIC_QUERY_CYCLE_DETECTED (Jaccard=1.00 >= 0.80 vs hop 0)"
+      },
+      {
+        "hop": 1,
+        "query": "SEC-09-LMC R136 ionizing UV flux telemetry 2026 sector_999_loop",
+        "jaccard": 0.75,
+        "stop": false,
+        "reason": "LOOP_NOMINAL"
+      },
+      {
+        "hop": 1,
+        "query": "R136a1 bolometric luminosity",
+        "jaccard": 0.0,
+        "stop": false,
+        "reason": "LOOP_NOMINAL"
+      },
+      {
+        "hop": 3,
+        "query": "SN 1987A neutron star cooling",
+        "jaccard": 0.0,
+        "stop": true,
+        "reason": "HARD_HOP_CEILING_REACHED (hop 4 > H_max=3)"
+      }
+    ]
+  }
+}

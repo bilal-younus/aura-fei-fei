@@ -1,0 +1,10 @@
+Probe: {"python": "3.12.16", "platform": "macOS-26.4.1-x86_64-i386-64bit", "torch": "2.2.2", "torch_tpu_installed": false, "torch_xla_installed": false, "torch_tpu_available": false, "cuda_available": false}
+get_compute_device() -> cpu (Host CPU (bfloat16 Emulation Fallback)), compile backend eager
+  harness adaptive_rag_tpu_router.py: PASS
+  harness crag_selfrag_protocol.py: PASS
+  harness torchtpu_hbm_indexer.py: PASS
+  harness route_hijack_sentinel.py: PASS
+  MaxSim on cpu: M=16   fp32    0.246 ms | bf16    2.178 ms (x0.11) | top-1 agree True, top-10 overlap 10/10
+  MaxSim on cpu: M=64   fp32    0.487 ms | bf16    8.790 ms (x0.06) | top-1 agree True, top-10 overlap 10/10
+  MaxSim on cpu: M=256  fp32    3.579 ms | bf16   36.265 ms (x0.1) | top-1 agree True, top-10 overlap 9/10
+Wrote evidence/hardware_benchmark_cpu.json

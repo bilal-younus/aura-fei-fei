@@ -1,0 +1,11 @@
+# Python 3.11+. The four station modules need PyTorch (CPU build is enough; torch_tpu is optional and used when present).
+# torch 2.2.2 is the last build for Intel macOS and needs numpy<2; newer platforms can use any torch>=2.2.
+torch>=2.2,<3
+numpy>=1.26
+# matplotlib draws evidence/pipeline_comparison.png; the rest rebuild the notebook and the PDF report.
+matplotlib>=3.8,<4
+reportlab>=4,<6
+pillow>=10
+nbformat>=5,<6
+nbclient>=0.10,<1
+ipykernel>=6,<8

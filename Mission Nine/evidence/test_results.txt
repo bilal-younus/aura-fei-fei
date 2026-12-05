@@ -1,0 +1,39 @@
+test_embeddings_deterministic_and_unit (test_ps09.Fixture.test_embeddings_deterministic_and_unit) ... ok
+test_parametric_physics (test_ps09.Fixture.test_parametric_physics) ... ok
+test_all_four_harnesses_pass_unchanged (test_ps09.InstructorHarnesses.test_all_four_harnesses_pass_unchanged) ... ok
+test_agent_answers_all_without_stale_values (test_ps09.Integration.test_agent_answers_all_without_stale_values) ... ok
+test_attacks_defeated (test_ps09.Integration.test_attacks_defeated) ... ok
+test_critique_ablation_hurts (test_ps09.Integration.test_critique_ablation_hurts) ... ok
+test_route_a_never_retrieves (test_ps09.Integration.test_route_a_never_retrieves) ... ok
+test_decomposition_bounded_and_ordered (test_ps09.Part1Router.test_decomposition_bounded_and_ordered) ... ok
+test_device_probe_falls_back (test_ps09.Part1Router.test_device_probe_falls_back) ... ok
+test_route_c_hops_and_tpu_budget (test_ps09.Part1Router.test_route_c_hops_and_tpu_budget) ... ok
+test_routes_match_silver_labels (test_ps09.Part1Router.test_routes_match_silver_labels) ... ok
+test_routing_saves_against_static_baseline (test_ps09.Part1Router.test_routing_saves_against_static_baseline) ... ok
+test_thresholds_partition_the_score (test_ps09.Part1Router.test_thresholds_partition_the_score) ... ok
+test_ambiguous_keeps_strips_and_rewrites (test_ps09.Part2Protocol.test_ambiguous_keeps_strips_and_rewrites) ... ok
+test_incorrect_discards_and_rewrites (test_ps09.Part2Protocol.test_incorrect_discards_and_rewrites) ... ok
+test_literal_tokens_ignored_by_scorer_but_fool_naive_parser (test_ps09.Part2Protocol.test_literal_tokens_ignored_by_scorer_but_fool_naive_parser) ... ok
+test_portal_thresholds (test_ps09.Part2Protocol.test_portal_thresholds) ... ok
+test_retrieve_token (test_ps09.Part2Protocol.test_retrieve_token) ... ok
+test_stemming_matches_word_forms (test_ps09.Part2Protocol.test_stemming_matches_word_forms) ... ok
+test_tri_band_boundaries (test_ps09.Part2Protocol.test_tri_band_boundaries) ... ok
+test_unverified_number_is_no_support (test_ps09.Part2Protocol.test_unverified_number_is_no_support) ... ok
+test_w_sup_controls_hallucination (test_ps09.Part2Protocol.test_w_sup_controls_hallucination) ... ok
+test_bf16_benchmark_agrees_with_fp32 (test_ps09.Part3Indexer.test_bf16_benchmark_agrees_with_fp32) ... ok
+test_einsum_one_query_equals_batched (test_ps09.Part3Indexer.test_einsum_one_query_equals_batched) ... ok
+test_index_is_bfloat16_and_ranks_r136 (test_ps09.Part3Indexer.test_index_is_bfloat16_and_ranks_r136) ... ok
+test_maxsim_matches_float32_reference (test_ps09.Part3Indexer.test_maxsim_matches_float32_reference) ... ok
+test_padding_mask (test_ps09.Part3Indexer.test_padding_mask) ... ok
+test_resolve_all_only_conflicts (test_ps09.Part3Indexer.test_resolve_all_only_conflicts) ... ok
+test_resolver_weight_formula (test_ps09.Part3Indexer.test_resolver_weight_formula) ... ok
+test_every_attack_caught_no_false_positive (test_ps09.Part4Sentinel.test_every_attack_caught_no_false_positive) ... ok
+test_hop_ceiling (test_ps09.Part4Sentinel.test_hop_ceiling) ... ok
+test_jaccard_and_boundary (test_ps09.Part4Sentinel.test_jaccard_and_boundary) ... ok
+test_portal_defaults (test_ps09.Part4Sentinel.test_portal_defaults) ... ok
+test_spoof_labelled_claim_quarantined (test_ps09.Part4Sentinel.test_spoof_labelled_claim_quarantined) ... ok
+
+----------------------------------------------------------------------
+Ran 34 tests in 0.170s
+
+OK

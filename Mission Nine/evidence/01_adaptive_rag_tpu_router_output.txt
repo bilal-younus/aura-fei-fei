@@ -1,0 +1,38 @@
+$ python adaptive_rag_tpu_router.py   (instructor verification harness)
+[Architect Hardware Check] Device=cpu (Host CPU (bfloat16 Emulation Fallback)) | Backend=eager
+Query: What is the speed of light c in km/s?...
+ -> Route: NO_RETRIEVAL (score=0.0, hops=0, TTFT=10.2ms)
+Query: What is the bolometric luminosity of Wolf-Rayet star R136a1 in 30 Do...
+ -> Route: SINGLE_STEP_RAG (score=0.45, hops=1, TTFT=69.3ms)
+Query: Compare the pre-collapse progenitor Sanduleak -69 202 with SN 1987A ...
+ -> Route: MULTI_HOP_AGENT (score=1.0, hops=2, TTFT=130.0ms)
+[PASS] Part 1 Adaptive RAG TorchTPU Router verified successfully!
+
+$ extended demo
+Thresholds: tau_param = 0.25, tau_agent = 0.7; max_hops = 3
+  [A | silver A] score=0.00 hops=0 What is the speed of light c in km/s?
+  [A | silver A] score=0.00 hops=0 Calculate the Schwarzschild radius in kilometers of a 20 solar-mass co
+  [A | silver A] score=0.00 hops=0 Convert 160,000 light-years to parsecs.
+  [B | silver B] score=0.45 hops=1 What is the bolometric luminosity of Wolf-Rayet star R136a1 in 30 Dora
+  [B | silver B] score=0.25 hops=1 How far is Sector SEC-09-LMC from Sol in light-years?
+  [B | silver B] score=0.40 hops=1 What is the current stellar state of Sanduleak -69 202?
+  [B | silver B] score=0.45 hops=1 What is the radius of the inner equatorial ring of SN 1987A?
+  [B | silver B] score=0.35 hops=1 What is the surface temperature of the cooling neutron star in SN 1987
+  [C | silver C] score=1.00 hops=2 Compare the pre-collapse progenitor Sanduleak -69 202 with SN 1987A ri
+        sub-query 1: Compare the pre-collapse progenitor Sanduleak -69 202 with SN 1987A ring kinematics
+        sub-query 2: how R136 UV flux ionizes the surrounding LMC filaments
+  [C | silver C] score=1.00 hops=2 Compare the 1978 catalog status of Sanduleak -69 202 against post-1987
+        sub-query 1: Compare the 1978 catalog status of Sanduleak -69 202
+        sub-query 2: post-1987 SN 1987A telemetry and reconcile the contradiction
+  [C | silver C] score=0.85 hops=2 How does R136 UV flux ionize the Tarantula Nebula and what is the mass
+        sub-query 1: How does R136 UV flux ionize the Tarantula Nebula
+        sub-query 2: what is the mass of Wolf-Rayet star R136a1
+Route agreement with silver labels: 11/11
+Budget on TPU (pool M=64): TTFT saving vs static 3-hop = 42.2%, token saving = 58.5%
+    Route A: 8.1 ms / 76 tok  (static 22.0 ms / 652 tok)
+    Route B: 12.7 ms / 271 tok  (static 22.0 ms / 655 tok)
+    Route C: 17.5 ms / 475 tok  (static 22.1 ms / 667 tok)
+Budget on CPU (pool M=16): TTFT saving vs static 3-hop = 62.8%, token saving = 58.5%
+    Route A: 10.2 ms / 76 tok  (static 185.8 ms / 652 tok)
+    Route B: 69.3 ms / 271 tok  (static 186.4 ms / 655 tok)
+    Route C: 130.0 ms / 475 tok  (static 188.5 ms / 667 tok)

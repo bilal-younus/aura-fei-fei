@@ -21,3 +21,5 @@ Each mission has its own folder.
 - [Mission Seven](Mission%20Seven/): Tree-of-Thoughts, MCTS with PUCT, process reward models and the Event Horizon reward-hacking pruner.
 
 - [Mission Eight](Mission%20Eight/): ReWOO DAG planning, Reflexion traceback repair, MemGPT virtual context paging and the AST sandbox memory sentinel.
+
+- [Mission Nine](Mission%20Nine/): Adaptive RAG routing, CRAG strip filtering, Self-RAG critique, bfloat16 ColBERT MaxSim on TorchTPU and the route-hijack sentinel.

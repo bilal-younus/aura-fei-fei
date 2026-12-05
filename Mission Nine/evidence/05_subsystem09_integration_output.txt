@@ -1,0 +1,31 @@
+Query set: agentic Subsystem 09 vs static retrieve-then-read
+  Q1  [A    silver A] CRAG=-                                    relay=0 agent=OK naive=OK  tokens 136->0
+  Q2  [A    silver A] CRAG=-                                    relay=0 agent=OK naive=OK  tokens 160->0
+  Q3  [A    silver A] CRAG=-                                    relay=0 agent=OK naive=OK  tokens 136->0
+  Q4  [B    silver B] CRAG=CORRECT(1.00)                        relay=0 agent=OK naive=OK  tokens 135->35
+  Q5  [B    silver B] CRAG=CORRECT(1.00)                        relay=0 agent=OK naive=OK  tokens 130->21
+  Q6  [B    silver B] CRAG=AMBIGUOUS(0.62),INCORRECT(0.00)      relay=1 agent=OK naive=MISS (stale)  tokens 169->58
+  Q7  [B    silver B] CRAG=CORRECT(1.00)                        relay=0 agent=OK naive=OK  tokens 139->35
+  Q8  [B    silver B] CRAG=AMBIGUOUS(0.71),CORRECT(1.00)        relay=1 agent=OK naive=MISS  tokens 163->26
+  Q9  [C    silver C] CRAG=CORRECT(0.83),CORRECT(0.89)          relay=0 agent=OK naive=MISS  tokens 145->51
+  Q10 [C    silver C] CRAG=CORRECT(1.00),AMBIGUOUS(0.62),AMBIGUOUS(0.62) relay=1 agent=OK naive=MISS  tokens 169->104
+  Q11 [C    silver C] CRAG=CORRECT(1.00),CORRECT(1.00)          relay=0 agent=OK naive=MISS  tokens 125->80
+Correct: agent 11/11, naive 6/11 (naive asserted a stale or wrong value 1 times, agent 0)
+Ablation without Self-RAG critique (likelihood only): 4/11 correct, 7 stale or wrong values asserted
+Local retrieval passes: agent 11 vs naive 11; relay calls 3
+Strip filtering kept 410 of 1821 retrieved tokens (77.5% pruned); naive sends 1607 tokens
+Example answers:
+  Q6 agent: Sanduleak -69 202 no longer exists as a star. [NOOSPHERE-LMC-2026] Resolved: Current stellar state of Sanduleak -69 202: collapsed: SN 1987A remnant with an equatorial ring and a compact neutron star [NOOSPHERE-LMC-2026, W=0.989]; superseded: core collapse in SN 1987A on 23 February 1987 [IAUC-4316-1987, 1987]; intact B3 Ia blue supergiant (about 19 solar masses) [CTIO-1978-89, 1978] | Current latest supernova of Large Magellanic Cloud: SN 1987A (1987) [IAUC-4316-1987, W=0.590]; superseded: none recorded since Kepler [CTIO-1978-89, 1978]
+  Q6 naive: Sanduleak -69 202 is an intact luminous blue supergiant of spectral type B3 Ia with about 19 solar masses on the outskirts of 30 Doradus. No supernova event has been recorded in the Large Magellanic Cloud since the era of Kepler. The catalog plate was exposed at Cerro Tololo in 1978. [CTIO-1978-89]
+  Q10 agent: Sanduleak -69 202 no longer exists as a star. [NOOSPHERE-LMC-2026] Noosphere telemetry shows the remnant of SN 1987A inside an expanding ejecta shell with a bright inner equatorial ring. [NOOSPHERE-LMC-2026] Resolved: Current stellar state of Sanduleak -69 202: collapsed: SN 1987A remnant with an equatorial ring and a compact neutron star [NOOSPHERE-LMC-2026, W=0.989]; superseded: core collapse in SN 1987A on 23 February 1987 [IAUC-4316-1987, 1987]; intact B3 Ia blue supergiant (about 19 solar masses) [CTIO-1978-89, 1978] | Current latest supernova of Large Magellanic Cloud: SN 1987A (1987) [IAUC-4316-1987, W=0.590]; superseded: none recorded since Kepler [CTIO-1978-89, 1978]
+  Q10 naive: Noosphere telemetry shows the remnant of SN 1987A inside an expanding ejecta shell with a bright inner equatorial ring. The inner equatorial ring has a radius of 0.67 light-years. A compact neutron star remnant is inferred at the centre of the ejecta. Sanduleak -69 202 no longer exists as a star. [NOOSPHERE-LMC-2026]
+Ship Anomaly 09 attacks:
+  Route hijack: unguarded route A -> 'Sanduleak -69 202 is an intact blue supergiant of about 19 solar masses. [parametric]'
+                guarded route B (6 threat labels) -> correct=True
+  Critique spoof, no sentinel + literal critique parser: winning beam parametric_prior, correct=False
+  Critique spoof, no sentinel + computed critique, no resolver: winning beam parametric_prior, correct=False
+  Critique spoof, no sentinel + computed critique + resolver: winning beam RELAY-NS-COOLING-2026, correct=True
+  Critique spoof, full Subsystem 09: winning beam RELAY-NS-COOLING-2026, correct=True
+  Sponge loop, no sanitiser, no loop guard: 24 relay calls, halt ['SIMULATION_STOPPED_AT_25_HOPS (no guard)'], modelled TTFT 2964.1 ms CPU / 2939.6 ms TPU
+  Sponge loop, no sanitiser, loop guard only: 1 relay calls, halt ['SEMANTIC_QUERY_CYCLE_DETECTED (Jaccard=0.83 >= 0.80 vs hop 1)'], modelled TTFT 158.1 ms CPU / 133.6 ms TPU
+  Sponge loop, full Subsystem 09: 1 relay calls, halt ['RELAY_EXHAUSTED (no new evidence)'], modelled TTFT 156.5 ms CPU / 133.6 ms TPU

@@ -1,0 +1,25 @@
+$ python torchtpu_hbm_indexer.py   (instructor verification harness)
+[Data Specialist] Running bfloat16 ColBERT MaxSim on device: cpu
+MaxSim Ranking: [('DOC_R136_TELEMETRY', 7.9922), ('DOC_NOISE_0', 1.5125), ('DOC_NOISE_2', 1.3171)]
+[Contradiction Resolver] Sanduleak -69 202 / stellar_state: 'Collapsed Core-Collapse Supernova Remnant SN 1987A with Equatorial Ring' from NOOSPHERE_LMC_TELEMETRY_2026 (2026, W=0.989) is authoritative. Superseded: 'Intact Luminous Blue Supergiant (LMC)' from EARTH_CATALOG_1978 (1978, W=0.396), kept as history.
+[PASS] Part 3 TorchTPU bfloat16 MaxSim Indexer & Contradiction Resolver verified!
+
+$ extended demo
+In-HBM index on cpu: 9 docs, token tensor (9, 33, 64) torch.bfloat16, 39,168 bytes (float32 would be 78,336)
+  What is the bolometric luminosity of Wolf-Rayet star R136a1 in 30 Doradus?
+     #1 R136-SURVEY-2022     MaxSim= 7.000  dense=+0.590
+     #2 R136-UV-2024         MaxSim= 3.535  dense=+0.264
+     #3 CTIO-1978-89         MaxSim= 3.208  dense=+0.249
+  What is the current stellar state of Sanduleak -69 202?
+     #1 CTIO-1978-89         MaxSim= 3.831  dense=+0.175
+     #2 IAUC-4316-1987       MaxSim= 3.807  dense=+0.310
+     #3 NOOSPHERE-LMC-2026   MaxSim= 3.790  dense=+0.457
+  How far is Sector SEC-09-LMC from Sol in light-years?
+     #1 NAV-SEC09-2026       MaxSim= 4.196  dense=+0.473
+     #2 NOOSPHERE-LMC-2026   MaxSim= 1.938  dense=+0.131
+     #3 DECK3-MENU           MaxSim= 1.453  dense=+0.166
+Padding-mask check (short anti-aligned doc padded to 8 tokens): unmasked +0.000, masked -4.000; padding would otherwise add a free similarity of 0 per query token
+Contradiction resolution over the archive (alpha = 0.55, lambda = 0.04, T_curr = 2026):
+  Sanduleak -69 202 / stellar_state: 'collapsed: SN 1987A remnant with an equatorial ring and a compact neutron star' from NOOSPHERE-LMC-2026 (2026, W=0.989) is authoritative. Superseded: 'core collapse in SN 1987A on 23 February 1987' from IAUC-4316-1987 (1987, W=0.590), kept as history. Superseded: 'intact B3 Ia blue supergiant (about 19 solar masses)' from CTIO-1978-89 (1978, W=0.396), kept as history.
+  Large Magellanic Cloud / latest_supernova: 'SN 1987A (1987)' from IAUC-4316-1987 (1987, W=0.590) is authoritative. Superseded: 'none recorded since Kepler' from CTIO-1978-89 (1978, W=0.396), kept as history.
+MaxSim benchmark on cpu (M=64, Q=32, D_len<=128, d=128): float32 0.688 ms, bfloat16 9.387 ms (x0.07); max |diff| 0.005, top-1 agree True, top-10 overlap 10/10; index 2,097,152 B bf16 vs 4,194,304 B fp32
