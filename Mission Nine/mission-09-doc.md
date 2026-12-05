@@ -96,7 +96,7 @@ On this machine `get_compute_device()` returns `cpu`, the backend is eager and t
 | 64 | 0.487 ms | 8.790 ms | 18x slower | yes | 10/10 |
 | 256 | 3.579 ms | 36.265 ms | 10x slower | yes | 9/10 |
 
-bfloat16 is much slower on this CPU, because the i7-9750H has no native bfloat16 arithmetic and PyTorch emulates it. On a TPU, bfloat16 is the native input format of the MXU systolic arrays, which is why the course stores the index in bfloat16 there. What we can verify locally is the accuracy side: the largest score difference is 0.005, the top-1 document is the same, and the index takes half the bytes (2.1 MB instead of 4.2 MB at M = 64). We do not claim the lecture's 0.4 ms TPU figure; the Colab notebook is there to measure it. The router's TTFT model therefore uses the lecture's TPU costs (about 1.5 ms per in-HBM pass) and labels every TPU number as modelled.
+bfloat16 is much slower on this CPU, because the i7-9750H has no native bfloat16 arithmetic and PyTorch emulates it. On a TPU, bfloat16 is the native input format of the MXU systolic arrays, which is why the course stores the index in bfloat16 there. What we can verify locally is the accuracy side: the largest score difference is 0.012 (0.005 at M = 64), the top-1 document is the same in all three sizes, and the index takes half the bytes (2.1 MB instead of 4.2 MB at M = 64). We do not claim the lecture's 0.4 ms TPU figure; the Colab notebook is there to measure it. The router's TTFT model therefore uses the lecture's TPU costs (about 1.5 ms per in-HBM pass) and labels every TPU number as modelled.
 
 ## 4. Section A: Systems Architect (`adaptive_rag_tpu_router.py`)
 

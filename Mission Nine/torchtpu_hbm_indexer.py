@@ -25,8 +25,27 @@ except ImportError:
     HAS_TORCHTPU = False
 
 
+def torch_tpu_available() -> bool:
+    """True when torch_tpu has registered an active 'tpu' accelerator.
+
+    The starter called torch.tpu.is_available(); torch_tpu 0.2.0 (Colab, December 2026) refuses that call from user
+    code ("internal to TorchTPU ... Use torch.accelerator.is_available() instead"), so we ask torch.accelerator.
+    Older PyTorch builds without torch.accelerator simply report no TPU.
+    """
+    if not HAS_TORCHTPU:
+        return False
+    acc = getattr(torch, "accelerator", None)
+    try:
+        if acc is not None and acc.is_available():
+            current = acc.current_accelerator()
+            return current is not None and current.type == "tpu"
+    except Exception:
+        return False
+    return False
+
+
 def get_compute_device() -> torch.device:
-    if HAS_TORCHTPU and hasattr(torch, "tpu") and torch.tpu.is_available():
+    if torch_tpu_available():
         return torch.device("tpu")
     if torch.cuda.is_available():
         return torch.device("cuda")
@@ -252,7 +271,8 @@ def _sync_time(fn, repeats: int) -> Tuple[float, torch.Tensor]:
 
 
 def benchmark_maxsim(device: Optional[torch.device] = None, m: int = 64, q_len: int = 32, d_len: int = 128,
-                     dim: int = 128, repeats: int = 30, seed: int = 909) -> Dict[str, object]:
+                     dim: int = 128, repeats: int = 30, seed: int = 909,
+                     compile_backend: Optional[str] = None) -> Dict[str, object]:
     """MaxSim of one query against M documents with ragged lengths: float32 vs bfloat16 latency and agreement."""
     device = device or get_compute_device()
     g = torch.Generator().manual_seed(seed)
@@ -264,12 +284,13 @@ def benchmark_maxsim(device: Optional[torch.device] = None, m: int = 64, q_len: 
     q32, d32 = F.normalize(q, dim=-1).to(device), F.normalize(docs, dim=-1).to(device)
     q16, d16 = q32.to(torch.bfloat16), d32.to(torch.bfloat16)
     mask = mask.to(device)
+    fn = torch.compile(maxsim_one_query, backend=compile_backend) if compile_backend else maxsim_one_query
     with torch.no_grad():
-        t32, s32 = _sync_time(lambda: maxsim_one_query(q32, d32, mask), repeats)
-        t16, s16 = _sync_time(lambda: maxsim_one_query(q16, d16, mask), repeats)
+        t32, s32 = _sync_time(lambda: fn(q32, d32, mask), repeats)
+        t16, s16 = _sync_time(lambda: fn(q16, d16, mask), repeats)
     top10_32 = set(torch.topk(s32, 10).indices.tolist())
     top10_16 = set(torch.topk(s16, 10).indices.tolist())
-    return dict(device=str(device), m=m, q_len=q_len, d_len=d_len, dim=dim, repeats=repeats,
+    return dict(device=str(device), backend=compile_backend or "eager", m=m, q_len=q_len, d_len=d_len, dim=dim, repeats=repeats,
                 float32_ms=round(t32, 3), bfloat16_ms=round(t16, 3), speedup_bf16=round(t32 / t16, 2),
                 max_abs_score_diff=round(float((s32 - s16).abs().max()), 4),
                 top1_agree=bool(int(s32.argmax()) == int(s16.argmax())), top10_overlap=len(top10_32 & top10_16),

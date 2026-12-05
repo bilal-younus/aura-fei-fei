@@ -28,7 +28,7 @@
         "agent_ttft_cpu": 10.2,
         "naive_ttft_tpu": 12.4,
         "naive_ttft_cpu": 58.6,
-        "agent_wall_ms": 0.27
+        "agent_wall_ms": 0.39
       },
       {
         "query": "Calculate the Schwarzschild radius in kilometers of a 20 solar-mass compact remnant.",
@@ -57,7 +57,7 @@
         "agent_ttft_cpu": 10.7,
         "naive_ttft_tpu": 12.6,
         "naive_ttft_cpu": 63.5,
-        "agent_wall_ms": 0.4
+        "agent_wall_ms": 0.52
       },
       {
         "query": "Convert 160,000 light-years to parsecs.",
@@ -86,7 +86,7 @@
         "agent_ttft_cpu": 9.8,
         "naive_ttft_tpu": 12.4,
         "naive_ttft_cpu": 58.3,
-        "agent_wall_ms": 0.24
+        "agent_wall_ms": 0.46
       },
       {
         "query": "What is the bolometric luminosity of Wolf-Rayet star R136a1 in 30 Doradus?",
@@ -135,7 +135,7 @@
         "agent_ttft_cpu": 41.0,
         "naive_ttft_tpu": 12.4,
         "naive_ttft_cpu": 59.0,
-        "agent_wall_ms": 1.44
+        "agent_wall_ms": 1.96
       },
       {
         "query": "How far is Sector SEC-09-LMC from Sol in light-years?",
@@ -179,7 +179,7 @@
         "agent_ttft_cpu": 38.7,
         "naive_ttft_tpu": 12.4,
         "naive_ttft_cpu": 58.3,
-        "agent_wall_ms": 1.23
+        "agent_wall_ms": 1.67
       },
       {
         "query": "What is the current stellar state of Sanduleak -69 202?",
@@ -234,7 +234,7 @@
         "agent_ttft_cpu": 166.6,
         "naive_ttft_tpu": 12.6,
         "naive_ttft_cpu": 64.6,
-        "agent_wall_ms": 2.08
+        "agent_wall_ms": 3.01
       },
       {
         "query": "What is the radius of the inner equatorial ring of SN 1987A?",
@@ -283,7 +283,7 @@
         "agent_ttft_cpu": 40.6,
         "naive_ttft_tpu": 12.4,
         "naive_ttft_cpu": 59.4,
-        "agent_wall_ms": 1.44
+        "agent_wall_ms": 3.28
       },
       {
         "query": "What is the surface temperature of the cooling neutron star in SN 1987A?",
@@ -333,7 +333,7 @@
         "agent_ttft_cpu": 161.2,
         "naive_ttft_tpu": 12.6,
         "naive_ttft_cpu": 63.9,
-        "agent_wall_ms": 2.56
+        "agent_wall_ms": 3.57
       },
       {
         "query": "Compare the pre-collapse progenitor Sanduleak -69 202 with SN 1987A ring kinematics and determine how R136 UV flux ionizes the surrounding LMC filaments.",
@@ -394,7 +394,7 @@
         "agent_ttft_cpu": 70.0,
         "naive_ttft_tpu": 12.5,
         "naive_ttft_cpu": 63.0,
-        "agent_wall_ms": 3.41
+        "agent_wall_ms": 4.52
       },
       {
         "query": "Compare the 1978 catalog status of Sanduleak -69 202 against post-1987 SN 1987A telemetry and reconcile the contradiction.",
@@ -466,7 +466,7 @@
         "agent_ttft_cpu": 200.7,
         "naive_ttft_tpu": 12.6,
         "naive_ttft_cpu": 66.4,
-        "agent_wall_ms": 4.54
+        "agent_wall_ms": 6.43
       },
       {
         "query": "How does R136 UV flux ionize the Tarantula Nebula and what is the mass of Wolf-Rayet star R136a1?",
@@ -532,7 +532,7 @@
         "agent_ttft_cpu": 74.2,
         "naive_ttft_tpu": 12.4,
         "naive_ttft_cpu": 58.3,
-        "agent_wall_ms": 2.81
+        "agent_wall_ms": 3.74
       }
     ],
     "summary": {

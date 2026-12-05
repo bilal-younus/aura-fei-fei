@@ -24,6 +24,25 @@ try:
 except ImportError:
     HAS_TORCHTPU = False
 
+
+def torch_tpu_available() -> bool:
+    """True when torch_tpu has registered an active 'tpu' accelerator.
+
+    The starter called torch.tpu.is_available(); torch_tpu 0.2.0 (Colab, December 2026) refuses that call from user
+    code ("internal to TorchTPU ... Use torch.accelerator.is_available() instead"), so we ask torch.accelerator.
+    Older PyTorch builds without torch.accelerator simply report no TPU.
+    """
+    if not HAS_TORCHTPU:
+        return False
+    acc = getattr(torch, "accelerator", None)
+    try:
+        if acc is not None and acc.is_available():
+            current = acc.current_accelerator()
+            return current is not None and current.type == "tpu"
+    except Exception:
+        return False
+    return False
+
 RouteType = Literal["NO_RETRIEVAL", "SINGLE_STEP_RAG", "MULTI_HOP_AGENT"]
 
 # The starter's route literals and the portal's names for the same three routes.
@@ -60,7 +79,7 @@ def get_compute_device() -> torch.device:
     Detects Open-Source TorchTPU ('tpu') first, then 'cuda', then 'cpu'.
     Ensures identical execution across Colab Free TPU v5e-1 and local laptops.
     """
-    if HAS_TORCHTPU and hasattr(torch, "tpu") and torch.tpu.is_available():
+    if torch_tpu_available():
         return torch.device("tpu")
     if torch.cuda.is_available():
         return torch.device("cuda")

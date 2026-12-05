@@ -103,12 +103,15 @@ colab = nbformat.v4.new_notebook(cells=[
        "2. The last cell downloads `hardware_benchmark_<device>.json`; add it to `Mission Nine/evidence/`.\n\n"
        "The notebook records whatever it finds: if `torch_tpu` cannot be installed, the probe says so and the "
        "benchmark runs on the XLA device (if `torch_xla` is present) and the CPU."),
-    code("!git clone -q https://github.com/bilal-younus/aura-fei-fei.git\n%cd \"aura-fei-fei/Mission Nine\""),
+    code("# Safe to run more than once: clone or update, then always cd to the same absolute path.\n"
+         "%cd /content\n"
+         "![ -d aura-fei-fei ] && git -C aura-fei-fei pull -q || git clone -q https://github.com/bilal-younus/aura-fei-fei.git\n"
+         "%cd \"/content/aura-fei-fei/Mission Nine\""),
     code("# Install the open-source TorchTPU backend (the course's primary path). Failure is recorded, not fatal.\n"
          "!pip install -q torch_tpu 2>&1 | tail -n 3\n"
          "!pip list 2>/dev/null | grep -i -E '^(torch|jax|libtpu)' || true"),
     code("!python tpu_benchmark.py"),
-    code("!python -m unittest test_ps09.py 2>&1 | tail -n 3"),
+    code("!python -m unittest test_ps09.py 2>&1 | tail -n 25"),
     code("import glob, os\nfrom google.colab import files\n"
          "latest = max(glob.glob('evidence/hardware_benchmark_*.json'), key=os.path.getmtime)\n"
          "print(latest)\nfiles.download(latest)"),

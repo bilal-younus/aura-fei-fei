@@ -27,8 +27,10 @@ def probe() -> dict:
     info["torch_tpu_available"] = False
     if info["torch_tpu_installed"]:
         try:
-            import torch_tpu  # noqa: F401  # type: ignore
-            info["torch_tpu_available"] = bool(hasattr(torch, "tpu") and torch.tpu.is_available())
+            from adaptive_rag_tpu_router import torch_tpu_available
+            info["torch_tpu_available"] = torch_tpu_available()
+            import torch_tpu  # type: ignore
+            info["torch_tpu_version"] = getattr(torch_tpu, "__version__", "unknown")
         except Exception as exc:  # report, do not crash the hardware probe
             info["torch_tpu_error"] = repr(exc)
     info["cuda_available"] = torch.cuda.is_available()
@@ -79,6 +81,12 @@ def main() -> dict:
             bench[label] = [benchmark_maxsim(dev, m=m, repeats=20) for m in (16, 64, 256)]
         except Exception as exc:
             bench[label] = dict(error=repr(exc))
+        if label == "tpu":
+            try:
+                bench["tpu_compiled"] = [benchmark_maxsim(dev, m=m, repeats=20, compile_backend="tpu")
+                                         for m in (16, 64, 256)]
+            except Exception as exc:
+                bench["tpu_compiled"] = dict(error=repr(exc))
     report = dict(probe=info, telemetry=telemetry, harness={k: v["passed"] for k, v in harness.items()},
                   harness_output={k: v["output"] for k, v in harness.items()}, maxsim=bench)
     primary = found[0][0]  # tpu, xla, cuda or cpu: the fastest backend found
