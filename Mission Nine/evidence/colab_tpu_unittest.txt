@@ -1,0 +1,11 @@
+# Google Colab, runtime TPU v5e-1 (Python 3.13.18, PyTorch 2.14.1, torch_tpu), 5 December 2026
+# Transcribed from the colab_tpu_check.ipynb unittest cell (screenshot kept by the squad).
+$ python -m unittest test_ps09.py 2>&1 | tail -n 25
+Successfully renamed PrivateUse1 backend to 'tpu'. Device: device(type='tpu')
+Device type: tpu, Device index: default
+Initializing TPU distributed runtime
+...
+----------------------------------------------------------------------
+Ran 34 tests in 2.538s
+
+OK

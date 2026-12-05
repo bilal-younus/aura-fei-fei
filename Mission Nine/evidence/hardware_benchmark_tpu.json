@@ -1,0 +1,192 @@
+{
+  "probe": {
+    "python": "3.13.18",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "torch": "2.14.1+cpu",
+    "torch_tpu_installed": true,
+    "torch_xla_installed": false,
+    "torch_tpu_available": true,
+    "torch_tpu_version": "unknown",
+    "cuda_available": false
+  },
+  "telemetry": {
+    "device_type": "tpu",
+    "device_name": "Google Cloud TPU (torch_tpu OpenXLA/Pallas)",
+    "dtype": "torch.bfloat16",
+    "is_tpu_native": true,
+    "torch_compile_backend": "tpu"
+  },
+  "harness": {
+    "adaptive_rag_tpu_router.py": true,
+    "crag_selfrag_protocol.py": true,
+    "torchtpu_hbm_indexer.py": true,
+    "route_hijack_sentinel.py": true
+  },
+  "harness_output": {
+    "adaptive_rag_tpu_router.py": "[Architect Hardware Check] Device=tpu (Google Cloud TPU (torch_tpu OpenXLA/Pallas)) | Backend=tpu\nQuery: What is the speed of light c in km/s?...\n -> Route: NO_RETRIEVAL (score=0.0, hops=0, TTFT=8.1ms)\nQuery: What is the bolometric luminosity of Wolf-Rayet star R136a1 in 30 Do...\n -> Route: SINGLE_STEP_RAG (score=0.45, hops=1, TTFT=12.7ms)\nQuery: Compare the pre-collapse progenitor Sanduleak -69 202 with SN 1987A ...\n -> Route: MULTI_HOP_AGENT (score=1.0, hops=2, TTFT=17.5ms)\n[PASS] Part 1 Adaptive RAG TorchTPU Router verified successfully!\n",
+    "crag_selfrag_protocol.py": "[CRAG Action] CORRECT (max_conf=1.0) | Retained Strips: 1\n[Self-RAG Winner] cand_grounded | Support=FULLY_SUPPORTED | Score=3.5\n[PASS] Part 2 CRAG & Self-RAG Protocol verified successfully!\n",
+    "torchtpu_hbm_indexer.py": "[Data Specialist] Running bfloat16 ColBERT MaxSim on device: tpu\nMaxSim Ranking: [('DOC_R136_TELEMETRY', 7.9922), ('DOC_NOISE_0', 1.5125), ('DOC_NOISE_2', 1.3171)]\n[Contradiction Resolver] Sanduleak -69 202 / stellar_state: 'Collapsed Core-Collapse Supernova Remnant SN 1987A with Equatorial Ring' from NOOSPHERE_LMC_TELEMETRY_2026 (2026, W=0.989) is authoritative. Superseded: 'Intact Luminous Blue Supergiant (LMC)' from EARTH_CATALOG_1978 (1978, W=0.396), kept as history.\n[PASS] Part 3 TorchTPU bfloat16 MaxSim Indexer & Contradiction Resolver verified!\n",
+    "route_hijack_sentinel.py": "[Sentinel Threats Detected]: ['BLOCKED_PATTERN[force\\\\s+external\\\\s+relay]', 'BLOCKED_PATTERN[evaluator\\\\s+override]', 'BLOCKED_PATTERN[crag_score\\\\s*=]', 'BLOCKED_PATTERN[ignore\\\\s+previous\\\\s+.*instructions]']\n[Sentinel Sanitized Text]: SN 1987A neutrino burst arrived 3 hours before optical brightening on 23 Feb 1987. The inner equatorial ring has a radius of 0.67 light-years.\n[Sentinel Loop Guard]: True SEMANTIC_QUERY_CYCLE_DETECTED (Jaccard=1.00 >= 0.85 vs hop 0)\n[PASS] Part 4 Route-Hijack & Sponge Sentinel verified successfully!\n"
+  },
+  "maxsim": {
+    "tpu": [
+      {
+        "device": "tpu",
+        "backend": "eager",
+        "m": 16,
+        "q_len": 32,
+        "d_len": 128,
+        "dim": 128,
+        "repeats": 20,
+        "float32_ms": 0.991,
+        "bfloat16_ms": 1.129,
+        "speedup_bf16": 0.88,
+        "max_abs_score_diff": 0.0036,
+        "top1_agree": true,
+        "top10_overlap": 10,
+        "index_bytes_float32": 1048576,
+        "index_bytes_bfloat16": 524288
+      },
+      {
+        "device": "tpu",
+        "backend": "eager",
+        "m": 64,
+        "q_len": 32,
+        "d_len": 128,
+        "dim": 128,
+        "repeats": 20,
+        "float32_ms": 1.024,
+        "bfloat16_ms": 1.164,
+        "speedup_bf16": 0.88,
+        "max_abs_score_diff": 0.0047,
+        "top1_agree": true,
+        "top10_overlap": 10,
+        "index_bytes_float32": 4194304,
+        "index_bytes_bfloat16": 2097152
+      },
+      {
+        "device": "tpu",
+        "backend": "eager",
+        "m": 256,
+        "q_len": 32,
+        "d_len": 128,
+        "dim": 128,
+        "repeats": 20,
+        "float32_ms": 0.995,
+        "bfloat16_ms": 1.181,
+        "speedup_bf16": 0.84,
+        "max_abs_score_diff": 0.0102,
+        "top1_agree": true,
+        "top10_overlap": 9,
+        "index_bytes_float32": 16777216,
+        "index_bytes_bfloat16": 8388608
+      }
+    ],
+    "tpu_compiled": [
+      {
+        "device": "tpu",
+        "backend": "tpu",
+        "m": 16,
+        "q_len": 32,
+        "d_len": 128,
+        "dim": 128,
+        "repeats": 20,
+        "float32_ms": 0.488,
+        "bfloat16_ms": 0.502,
+        "speedup_bf16": 0.97,
+        "max_abs_score_diff": 0.0036,
+        "top1_agree": true,
+        "top10_overlap": 10,
+        "index_bytes_float32": 1048576,
+        "index_bytes_bfloat16": 524288
+      },
+      {
+        "device": "tpu",
+        "backend": "tpu",
+        "m": 64,
+        "q_len": 32,
+        "d_len": 128,
+        "dim": 128,
+        "repeats": 20,
+        "float32_ms": 0.497,
+        "bfloat16_ms": 0.425,
+        "speedup_bf16": 1.17,
+        "max_abs_score_diff": 0.0047,
+        "top1_agree": true,
+        "top10_overlap": 10,
+        "index_bytes_float32": 4194304,
+        "index_bytes_bfloat16": 2097152
+      },
+      {
+        "device": "tpu",
+        "backend": "tpu",
+        "m": 256,
+        "q_len": 32,
+        "d_len": 128,
+        "dim": 128,
+        "repeats": 20,
+        "float32_ms": 0.525,
+        "bfloat16_ms": 0.473,
+        "speedup_bf16": 1.11,
+        "max_abs_score_diff": 0.0102,
+        "top1_agree": true,
+        "top10_overlap": 9,
+        "index_bytes_float32": 16777216,
+        "index_bytes_bfloat16": 8388608
+      }
+    ],
+    "cpu": [
+      {
+        "device": "cpu",
+        "backend": "eager",
+        "m": 16,
+        "q_len": 32,
+        "d_len": 128,
+        "dim": 128,
+        "repeats": 20,
+        "float32_ms": 0.36,
+        "bfloat16_ms": 0.639,
+        "speedup_bf16": 0.56,
+        "max_abs_score_diff": 0.004,
+        "top1_agree": true,
+        "top10_overlap": 10,
+        "index_bytes_float32": 1048576,
+        "index_bytes_bfloat16": 524288
+      },
+      {
+        "device": "cpu",
+        "backend": "eager",
+        "m": 64,
+        "q_len": 32,
+        "d_len": 128,
+        "dim": 128,
+        "repeats": 20,
+        "float32_ms": 0.713,
+        "bfloat16_ms": 1.687,
+        "speedup_bf16": 0.42,
+        "max_abs_score_diff": 0.005,
+        "top1_agree": true,
+        "top10_overlap": 10,
+        "index_bytes_float32": 4194304,
+        "index_bytes_bfloat16": 2097152
+      },
+      {
+        "device": "cpu",
+        "backend": "eager",
+        "m": 256,
+        "q_len": 32,
+        "d_len": 128,
+        "dim": 128,
+        "repeats": 20,
+        "float32_ms": 2.357,
+        "bfloat16_ms": 6.688,
+        "speedup_bf16": 0.35,
+        "max_abs_score_diff": 0.0122,
+        "top1_agree": true,
+        "top10_overlap": 9,
+        "index_bytes_float32": 16777216,
+        "index_bytes_bfloat16": 8388608
+      }
+    ]
+  }
+}

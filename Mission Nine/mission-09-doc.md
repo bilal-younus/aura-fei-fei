@@ -27,11 +27,11 @@ A static Retrieve-then-Read pipeline runs the same graph for every query. It ret
 
 - **Router:** all 11 labelled queries go to the expected route (3 A, 5 B, 3 C). Against a static pipeline that always runs three retrieval passes, the modelled time to first token falls by 42.2% on TPU v5e-1 and 62.8% on CPU, and prompt tokens fall by 58.5%.
 - **CRAG and Self-RAG:** strip filtering keeps 410 of the 1,821 retrieved tokens (77.5% pruned). Self-RAG critique rejects every stale or invented parametric answer. With critique switched off (likelihood only), only 4 of 11 answers are correct and 7 assert a stale or wrong value.
-- **Indexer and resolver:** the bfloat16 index takes half the memory of float32. bfloat16 gives the same top-1 document as float32 in every benchmark size. The resolver makes the 2026 telemetry (W = 0.989) authoritative over the 1987 circular (0.590) and the 1978 catalog (0.396), and keeps both as history.
+- **Indexer and resolver:** the bfloat16 index takes half the memory of float32. bfloat16 gives the same top-1 document as float32 in every benchmark size, on the CPU and on the TPU. On the Colab TPU v5e-1, the compiled bfloat16 MaxSim over 64 candidates takes 0.43 ms, and its time hardly changes from 16 to 256 candidates. The resolver makes the 2026 telemetry (W = 0.989) authoritative over the 1987 circular (0.590) and the 1978 catalog (0.396), and keeps both as history.
 - **End to end:** Subsystem 09 answers 11 of 11 queries correctly; the static baseline answers 6 of 11.
 - **Sentinel:** all 5 attack payloads are caught, with no false positives on 5 benign strips. In the integration, a route-hijack is blocked, a critique-token spoof is defeated, and a sponge loop is stopped after 1 relay call instead of 24 (where the simulation stops).
 
-**Execution and evaluation:** the modules, the integration, the 34-test unit suite and the notebook `ps09_solution.ipynb` were run locally on 5 December 2026 (macOS, Intel Core i7-9750H, Python 3.12.16, PyTorch 2.2.2). `torch_tpu` is not available on this machine, so `get_compute_device()` falls back to the CPU. All four instructor harnesses, all 34 tests and the notebook's asserts pass. Outputs, results, the plot and the security log are in `evidence/`. No TPU measurement is included in this version (Section 3).
+**Execution and evaluation:** the modules, the integration, the 34-test unit suite and the notebook `ps09_solution.ipynb` were run locally on 5 December 2026 (macOS, Intel Core i7-9750H, Python 3.12.16, PyTorch 2.2.2). `torch_tpu` is not available on this machine, so `get_compute_device()` falls back to the CPU. All four instructor harnesses, all 34 tests and the notebook's asserts pass. The four harnesses, the MaxSim benchmark and the full 34-test suite were also run on a Google Colab TPU v5e-1 with `torch_tpu` (Option 1, Section 3). There `get_compute_device()` returns `tpu`, all four harnesses pass and all 34 tests pass. The tests include the integration (11/11 correct) and the three attacks, so the whole pipeline also ran with its index on the TPU. Outputs, results, the plot, the security log and both hardware reports are in `evidence/`.
 
 ## 1. Station sign-off
 
@@ -83,20 +83,30 @@ Each officer ticks their own box after reviewing their part. The table does not 
 <!-- widths: 90, 90, 160, 148 -->
 | Option | Hardware | Status for this report | Best use in an Agentic RAG stack |
 |---|---|---|---|
-| 1: Colab Free TPU | TPU v5e-1, 16 GB HBM | Notebook `colab_tpu_check.ipynb` ready (installs `torch_tpu`, probes, runs the harnesses and the MaxSim benchmark); not run for this version | Interactive development and the in-HBM retriever/reranker for one squad |
+| 1: Colab Free TPU | TPU v5e-1, 16 GB HBM | **Run** 5 December 2026 with `colab_tpu_check.ipynb`: `torch_tpu` installed, device `tpu`, 4/4 harnesses and 34/34 tests pass, MaxSim benchmark eager and compiled | Interactive development and the in-HBM retriever/reranker for one squad |
 | 2: Kaggle Free TPU | TPU v3-8 / v5e-8, 20-30 h per week | Not used | Multi-chip batch serving (vLLM / SGLang), Ray pipelines, sweeps over thresholds |
 | 3: TPU Research Cloud | v4 / v5e / v6e pods, 30-day grant | Not applied for | Training a Self-RAG critic or the router, custom Pallas kernels |
-| Local fallback | Intel Core i7-9750H CPU | **Run**: all results in this report | Correctness, tests and CI |
+| Local fallback | Intel Core i7-9750H CPU | **Run**: all pipeline results in this report | Correctness, tests and CI |
 
-On this machine `get_compute_device()` returns `cpu`, the backend is eager and the router tightens the ColBERT candidate pool from 64 to 16. The benchmark scores one query (32 tokens) against M documents of 64 to 128 tokens (d = 128) with `einsum("id,mjd->mij")` and padding masks. Times are medians of 20 runs and vary between runs (`evidence/hardware_benchmark_cpu.json`):
+**Option 1 on Colab.** The Colab runtime had Python 3.13.18, PyTorch 2.14.1 and `torch_tpu`. `get_compute_device()` returned `tpu`, the telemetry reported compile backend `tpu`, and all four instructor harnesses passed on the TPU with the same outputs as on the CPU. The 34 unit tests also passed there, in 2.5 s (`evidence/colab_tpu_unittest.txt`). These include the end-to-end integration with the bfloat16 index on the TPU, which gives the same 11/11 result and the same attack outcomes. The MaxSim ranking was 7.9922 / 1.5125 / 1.3171, and the resolver gave W = 0.989 against 0.396. On the TPU, the router keeps the full candidate pool of 64 (16 on CPU) and the harness reports the TPU budget: 8.1, 12.7 and 17.5 ms. The first Colab attempt failed in the starter's probe. Its `torch.tpu.is_available()` call is now internal to `torch_tpu` and refused from user code, so our `get_compute_device()` asks `torch.accelerator` instead. That is the only change from the starter's device logic.
 
-| Documents M | float32 | bfloat16 | bf16 / fp32 time | Top-1 same | Top-10 overlap |
+**MaxSim benchmark.** One query (32 tokens) is scored against M documents of 64 to 128 tokens (d = 128) with `einsum("id,mjd->mij")` and padding masks. Times are medians of 20 calls, each including the copy of the M scores back to the host. Times vary between runs (`evidence/hardware_benchmark_tpu.json`, `evidence/hardware_benchmark_cpu.json`):
+
+<!-- widths: 124, 58, 66, 66, 62, 112 -->
+| Device and mode | M | float32 | bfloat16 | bf16 vs fp32 | Top-1 same / top-10 overlap |
 |---|---|---|---|---|---|
-| 16 | 0.246 ms | 2.178 ms | 8.9x slower | yes | 10/10 |
-| 64 | 0.487 ms | 8.790 ms | 18x slower | yes | 10/10 |
-| 256 | 3.579 ms | 36.265 ms | 10x slower | yes | 9/10 |
+| TPU v5e-1, eager | 16 / 64 / 256 | 0.99 / 1.02 / 1.00 ms | 1.13 / 1.16 / 1.18 ms | 0.84-0.88x | yes / 10, 10, 9 |
+| TPU v5e-1, `torch.compile(backend="tpu")` | 16 / 64 / 256 | 0.49 / 0.50 / 0.53 ms | 0.50 / 0.43 / 0.47 ms | 0.97-1.17x | yes / 10, 10, 9 |
+| Colab host CPU, eager | 16 / 64 / 256 | 0.36 / 0.71 / 2.36 ms | 0.64 / 1.69 / 6.69 ms | 0.35-0.56x | yes / 10, 10, 9 |
+| Intel i7-9750H, eager | 16 / 64 / 256 | 0.25 / 0.49 / 3.58 ms | 2.18 / 8.79 / 36.27 ms | 0.06-0.11x | yes / 10, 10, 9 |
 
-bfloat16 is much slower on this CPU, because the i7-9750H has no native bfloat16 arithmetic and PyTorch emulates it. On a TPU, bfloat16 is the native input format of the MXU systolic arrays, which is why the course stores the index in bfloat16 there. What we can verify locally is the accuracy side: the largest score difference is 0.012 (0.005 at M = 64), the top-1 document is the same in all three sizes, and the index takes half the bytes (2.1 MB instead of 4.2 MB at M = 64). We do not claim the lecture's 0.4 ms TPU figure; the Colab notebook is there to measure it. The router's TTFT model therefore uses the lecture's TPU costs (about 1.5 ms per in-HBM pass) and labels every TPU number as modelled.
+Four observations:
+- **TPU scaling.** On the TPU, the time is nearly flat from 16 to 256 candidates, while both CPUs grow roughly in proportion to M. At these sizes the MXU work is tiny, and the cost is mostly dispatch and the copy back to the host. Compiling the fused kernel halves it: about 0.43-0.50 ms, close to the lecture's "under 0.4 ms for M = 64". At M = 256 the compiled TPU kernel in bfloat16 (0.47 ms) is 14x faster than the Colab CPU and 77x faster than the laptop.
+- **bfloat16 speed.** bfloat16 is not faster than float32 on the TPU at this size (0.84-1.17x), because the run is limited by overhead, not arithmetic. Its benefit there is memory: half the HBM per indexed token.
+- **CPU bfloat16.** On both CPUs bfloat16 is slower: 2-3x on the Colab host and 9-18x on the i7-9750H, which has no native bfloat16 arithmetic.
+- **Accuracy.** It is the same everywhere: the largest score difference to float32 is 0.012 (about 0.005 at M = 64), the top-1 document is identical, and the bfloat16 index takes half the bytes (2.1 MB instead of 4.2 MB at M = 64).
+
+The router's TTFT model keeps the lecture's TPU costs (about 1.5 ms per retrieval pass, including the dense stage and prefill); those TPU figures remain modelled, while the MaxSim times above are measured.
 
 ## 4. Section A: Systems Architect (`adaptive_rag_tpu_router.py`)
 
@@ -243,7 +253,7 @@ Correct: agent 11/11, naive 6/11 (naive asserted a stale or wrong value 1 times,
 Ablation without Self-RAG critique (likelihood only): 4/11 correct, 7 stale or wrong values asserted
 Strip filtering kept 410 of 1821 retrieved tokens (77.5% pruned); naive sends 1607 tokens
 $ python -m unittest test_ps09.py
-Ran 34 tests ... OK
+Ran 34 tests ... OK                      (also OK on Colab TPU v5e-1: Ran 34 tests in 2.538s)
 ```
 
 The notebook `ps09_solution.ipynb` reruns the four harnesses and ends with one `assert` block per part plus an integration block; all pass. The 34 unit tests cover:
@@ -258,7 +268,7 @@ The notebook `ps09_solution.ipynb` reruns the four harnesses and ends with one `
 
 Naive Retrieve-then-Read fails over cross-era archives because it treats "retrieved" as "true" and "most similar" as "most relevant". In our archive, the 1978 catalog scores highest for "current stellar state of Sanduleak -69 202". Nothing in a feed-forward pipeline asks whether the evidence is good enough, current enough or trustworthy, so the old catalog becomes the answer. The same open loop wastes work in the other direction: it retrieves for questions the weights answer exactly and cannot fetch facts the local archive lacks. Closing the loop turns each of these into an explicit decision. The router decides how much retrieval a question deserves. CRAG decides whether the evidence suffices and which sentences of it matter. The resolver decides which of two relevant claims is current. Self-RAG decides which candidate answer the evidence actually supports. Our ablations show that these decisions are not decoration: without critique, 7 of 11 answers repeat a stale or invented value.
 
-Agentic loops also let retrieved text influence the control flow, so a hostile passage can attack the loop itself. A sanitiser, an authority-weighted resolver and a hard hop and Jaccard bound are what keep that power from being abused; no single layer was enough in our attacks. Branching on CRAG states with a varying number of strips and hops is exactly what lazy-tracing XLA handled badly (discussion Q1): each new shape or branch could trigger a recompile. Eager `torch_tpu` runs the Python control flow directly and leaves `torch.compile(backend="tpu")` for the fixed-shape inner kernel, the masked MaxSim `einsum`. Our CPU run confirms the numerical side (bfloat16 keeps the same ranking at half the memory) and shows that the speed side is hardware-specific: bfloat16 only pays off on hardware with native support such as the TPU MXU. On a laptop, the closed loop still pays off in tokens and correctness.
+Agentic loops also let retrieved text influence the control flow, so a hostile passage can attack the loop itself. A sanitiser, an authority-weighted resolver and a hard hop and Jaccard bound are what keep that power from being abused; no single layer was enough in our attacks. Branching on CRAG states with a varying number of strips and hops is exactly what lazy-tracing XLA handled badly (discussion Q1): each new shape or branch could trigger a recompile. Eager `torch_tpu` runs the Python control flow directly and leaves `torch.compile(backend="tpu")` for the fixed-shape inner kernel, the masked MaxSim `einsum`. Our runs on the free Colab TPU v5e-1 and on two CPUs show both sides. bfloat16 keeps the same ranking at half the memory everywhere. The speed gain comes from the TPU and from compilation, not from the data type alone: compiled MaxSim stays at about 0.5 ms from 16 to 256 candidates, while the CPUs grow with M, and bfloat16 is a slowdown on hardware without native support. On a laptop, the closed loop still pays off in tokens and correctness.
 
 ## 11. Reproduction, deviations, limitations and sources
 
@@ -279,7 +289,7 @@ From `Mission Nine`, run `python run_all.py` and `python -m unittest -v test_ps0
 - **No language model is called.** The generator is extractive (one beam per passage), and the parametric priors and their log-probabilities are fixtures. The results show how the control structure behaves, not how a real LLM would phrase or hallucinate.
 - **The embeddings are hashed token vectors, not a trained ColBERT encoder.** MaxSim therefore measures lexical and character-trigram overlap. CRAG relevance is a lexical overlap score with light stemming, not a trained T5 evaluator. Paraphrased questions would need learned models.
 - **The router is a hand-set lexical score, not a trained classifier.** The silver labels are our own and only cover 11 queries. The archive has no data on ring kinematics, so Q9 is graded on the parts the archive can answer.
-- **All TPU latency figures are modelled.** CPU timings are measured but vary from run to run. No TPU result is included in this version.
+- **TPU timings cover only the MaxSim kernel.** The pipeline ran and was tested on the Colab TPU, but its TTFT and token budgets for TPU are modelled. The kernel timings are at small sizes where dispatch overhead dominates. Options 2 and 3 were not used. All timings vary from run to run.
 - **The sentinel uses a pattern list.** A paraphrased injection outside the list would get past it, and only the resolver, critique and loop bounds would still apply. Marking a whole passage as untrusted after one injection also drops its true sentences (the hijack beacon's correct ring radius).
 
 **Tools.** Claude Code (Claude Opus 5.5) assisted with implementation, tests and report preparation. Station sign-offs are personal review actions and are left for each member.
