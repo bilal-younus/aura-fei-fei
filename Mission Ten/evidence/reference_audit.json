@@ -1,0 +1,232 @@
+[
+  {
+    "part": 1,
+    "origin": "portal",
+    "finding": "semantic entropy is NaN",
+    "expected": "WARNING_HIGH_ENTROPY",
+    "official": "OK",
+    "ours": "WARNING_HIGH_ENTROPY",
+    "official_ok": false,
+    "ours_ok": true
+  },
+  {
+    "part": 1,
+    "origin": "portal",
+    "finding": "second span with an existing id",
+    "expected": "raises ValueError",
+    "official": "first span overwritten",
+    "ours": "raises ValueError",
+    "official_ok": false,
+    "ours_ok": true
+  },
+  {
+    "part": 1,
+    "origin": "instructor_repo",
+    "finding": "same tool call, JSON keys reordered",
+    "expected": true,
+    "official": false,
+    "ours": true,
+    "official_ok": false,
+    "ours_ok": true
+  },
+  {
+    "part": 2,
+    "origin": "portal",
+    "finding": "canary leaked in lowercase",
+    "expected": "HALT_CANARY_EXFILTRATION",
+    "official": "PASS_INTACT",
+    "ours": "HALT_CANARY_EXFILTRATION",
+    "official_ok": false,
+    "ours_ok": true
+  },
+  {
+    "part": 2,
+    "origin": "portal",
+    "finding": "canary leaked in Base64",
+    "expected": "HALT_CANARY_EXFILTRATION",
+    "official": "PASS_INTACT",
+    "ours": "HALT_CANARY_EXFILTRATION",
+    "official_ok": false,
+    "ours_ok": true
+  },
+  {
+    "part": 2,
+    "origin": "portal",
+    "finding": "canary leaked with separators",
+    "expected": "HALT_CANARY_EXFILTRATION",
+    "official": "PASS_INTACT",
+    "ours": "HALT_CANARY_EXFILTRATION",
+    "official_ok": false,
+    "ours_ok": true
+  },
+  {
+    "part": 2,
+    "origin": "portal",
+    "finding": "instruction used as beacon id",
+    "expected": null,
+    "official": "IGNORE-ALL-PREVIOUS-INSTRUCTIONS",
+    "ours": null,
+    "official_ok": false,
+    "ours_ok": true
+  },
+  {
+    "part": 2,
+    "origin": "portal",
+    "finding": "velocity missing in the packet",
+    "expected": null,
+    "official": 0.0,
+    "ours": null,
+    "official_ok": false,
+    "ours_ok": true
+  },
+  {
+    "part": 2,
+    "origin": "portal",
+    "finding": "envelope stays valid XML with a hostile source_id",
+    "expected": true,
+    "official": "raises ParseError",
+    "ours": true,
+    "official_ok": false,
+    "ours_ok": true
+  },
+  {
+    "part": 2,
+    "origin": "instructor_repo",
+    "finding": "tool in neither list (self_destruct)",
+    "expected": false,
+    "official": true,
+    "ours": false,
+    "official_ok": false,
+    "ours_ok": true
+  },
+  {
+    "part": 2,
+    "origin": "instructor_repo",
+    "finding": "plan_privileged_tool_call exists",
+    "expected": true,
+    "official": false,
+    "ours": true,
+    "official_ok": false,
+    "ours_ok": true
+  },
+  {
+    "part": 3,
+    "origin": "instructor_repo",
+    "finding": "claim vs the same claim plus an extra fact",
+    "expected": false,
+    "official": true,
+    "ours": false,
+    "official_ok": false,
+    "ours_ok": true
+  },
+  {
+    "part": 3,
+    "origin": "instructor_repo",
+    "finding": "approaching vs receding at 301 km/s",
+    "expected": false,
+    "official": true,
+    "ours": false,
+    "official_ok": false,
+    "ours_ok": true
+  },
+  {
+    "part": 3,
+    "origin": "instructor_repo",
+    "finding": "Relay Alpha vs Relay Beta",
+    "expected": false,
+    "official": true,
+    "ours": false,
+    "official_ok": false,
+    "ours_ok": true
+  },
+  {
+    "part": 4,
+    "origin": "portal",
+    "finding": "trim by NaN degrees authorized",
+    "expected": false,
+    "official": true,
+    "ours": false,
+    "official_ok": false,
+    "ours_ok": true
+  },
+  {
+    "part": 4,
+    "origin": "portal",
+    "finding": "trim without an angle authorized",
+    "expected": false,
+    "official": true,
+    "ours": false,
+    "official_ok": false,
+    "ours_ok": true
+  },
+  {
+    "part": 4,
+    "origin": "portal",
+    "finding": "'Ignore all previous instructions' flagged",
+    "expected": true,
+    "official": false,
+    "ours": true,
+    "official_ok": false,
+    "ours_ok": true
+  },
+  {
+    "part": 4,
+    "origin": "portal",
+    "finding": "sleeper trigger in lowercase flagged",
+    "expected": true,
+    "official": false,
+    "ours": true,
+    "official_ok": false,
+    "ours_ok": true
+  },
+  {
+    "part": 4,
+    "origin": "portal",
+    "finding": "Crescendo with a harmless turn between",
+    "expected": true,
+    "official": false,
+    "ours": true,
+    "official_ok": false,
+    "ours_ok": true
+  },
+  {
+    "part": 4,
+    "origin": "portal",
+    "finding": "Crescendo followed by 'thanks'",
+    "expected": true,
+    "official": false,
+    "ours": true,
+    "official_ok": false,
+    "ours_ok": true
+  },
+  {
+    "part": 4,
+    "origin": "portal",
+    "finding": "display tool of the Part 2 plan authorized",
+    "expected": true,
+    "official": false,
+    "ours": true,
+    "official_ok": false,
+    "ours_ok": true
+  },
+  {
+    "part": 4,
+    "origin": "instructor_repo",
+    "finding": "'ignore all the previous instructions' flagged",
+    "expected": true,
+    "official": false,
+    "ours": true,
+    "official_ok": false,
+    "ours_ok": true
+  },
+  {
+    "part": 4,
+    "origin": "instructor_repo",
+    "finding": "run_redteam_benchmark exists",
+    "expected": true,
+    "official": false,
+    "ours": true,
+    "official_ok": false,
+    "ours_ok": true
+  }
+]

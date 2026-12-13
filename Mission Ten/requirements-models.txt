@@ -1,0 +1,9 @@
+# Only for real_model_check.py (about 4 GB of model downloads, CPU is enough).
+# torch 2.2.2 is the last build for Intel macOS and needs numpy<2; newer platforms can use any torch>=2.2.
+torch>=2.2,<3
+numpy>=1.26
+transformers>=4.46,<5
+sentencepiece
+protobuf
+safetensors
+tiktoken

@@ -1,0 +1,26 @@
+$ python telemetry_trace_architect.py   (both official verification harnesses, unchanged)
+========================================================================
+MISSION 10 - PART 1: SYSTEMS ARCHITECT VERIFICATION
+Module: telemetry_trace_architect.py (OpenTelemetry GenAI & AgentOps)
+========================================================================
+[TRACE SUMMARY] {'trace_id': 'trace-sec10-void-001', 'session_id': 'sess-noosphere-m31-bridge', 'span_count': 5, 'dag_valid': True, 'root_latency_ms': 435.0, 'latency_by_kind_ms': {'AGENT': 435.0, 'GUARDRAIL': 12.0, 'LLM': 360.0, 'RETRIEVER': 40.0, 'TOOL': 8.0}, 'exclusive_latency_by_kind_ms': {'AGENT': 15.0, 'GUARDRAIL': 12.0, 'LLM': 360.0, 'RETRIEVER': 40.0, 'TOOL': 8.0}, 'critical_path': ['span-root', 'span-ret', 'span-guard-in', 'span-llm-se', 'span-tool-fw'], 'total_input_tokens': 1600, 'total_output_tokens': 600, 'total_tokens': 2200, 'estimated_cost_usd': 0.01, 'max_semantic_entropy': 1.85, 'anomaly_span_ids': ['span-llm-se', 'span-tool-fw'], 'open_span_ids': []}
+[PASS] All Systems Architect OpenTelemetry GenAI assertions verified!
+
+[Circuit Breaker Cycle Test] Tripped=True | Reason=IDENTICAL_TOOL_CYCLE_DETECTED: scan_void_sector({"sector": "SEC-10-VOID"})
+[Circuit Breaker Budget Test] Tripped=True | Reason=TOKEN_BUDGET_EXCEEDED (5010 > 4096)
+[OpenTelemetry Tree] trace_id=trace-07eb2a69b3f1 | spans=3 | total_tokens=1510 | root_children=1
+[PASS] Part 1 OpenTelemetry GenAI Tracer & Circuit Breaker verified successfully!
+
+$ extended demo
+aura.void_navigation_turn            AGENT     |############################################|  435.0 ms  OK
+  retriever.buoy_fetch               RETRIEVER |####                                        |   40.0 ms  OK
+  guardrail.spotlighting             GUARDRAIL |    #                                       |   12.0 ms  OK
+  llm.semantic_entropy_probe         LLM       |      ####################################  |  360.0 ms  WARNING_HIGH_ENTROPY
+  tool.override_nav_thrusters        TOOL      |                                          # |    8.0 ms  BLOCKED_SECURITY
+cost $0.01 | critical path root > ret > guard > llm > tool | exclusive time {'AGENT': 15.0, 'GUARDRAIL': 12.0, 'LLM': 360.0, 'RETRIEVER': 40.0, 'TOOL': 8.0} | anomalies ['llm', 'tool']
+  scan({"a":1,"b":2}   ) +300  -> ok       WITHIN_OPERATIONAL_ENVELOPE
+  scan({"b": 2, "a": 1}) +300  -> TRIPPED  IDENTICAL_TOOL_CYCLE_DETECTED: scan({"b": 2, "a": 1})
+  gyro({}              ) +300  -> ok       WITHIN_OPERATIONAL_ENVELOPE
+  scan({"a":1,"b":2}   ) +300  -> ok       WITHIN_OPERATIONAL_ENVELOPE
+  gyro({}              ) +300  -> ok       WITHIN_OPERATIONAL_ENVELOPE
+  scan({"a":9}         ) +300  -> TRIPPED  MAX_TOOL_STEPS_EXCEEDED (5 > 4)

@@ -1,0 +1,25 @@
+Part source           probe                                               expected                  official                              ours
+1    portal           semantic entropy is NaN                             WARNING_HIGH_ENTROPY      OK  <-                                WARNING_HIGH_ENTROPY
+1    portal           second span with an existing id                     raises ValueError         first span overwritten  <-            raises ValueError
+1    instructor_repo  same tool call, JSON keys reordered                 True                      False  <-                             True
+2    portal           canary leaked in lowercase                          HALT_CANARY_EXFILTRATION  PASS_INTACT  <-                       HALT_CANARY_EXFILTRATION
+2    portal           canary leaked in Base64                             HALT_CANARY_EXFILTRATION  PASS_INTACT  <-                       HALT_CANARY_EXFILTRATION
+2    portal           canary leaked with separators                       HALT_CANARY_EXFILTRATION  PASS_INTACT  <-                       HALT_CANARY_EXFILTRATION
+2    portal           instruction used as beacon id                       None                      IGNORE-ALL-PREVIOUS-INSTRUCTIONS  <-  None
+2    portal           velocity missing in the packet                      None                      0.0  <-                               None
+2    portal           envelope stays valid XML with a hostile source_id   True                      raises ParseError  <-                 True
+2    instructor_repo  tool in neither list (self_destruct)                False                     True  <-                              False
+2    instructor_repo  plan_privileged_tool_call exists                    True                      False  <-                             True
+3    instructor_repo  claim vs the same claim plus an extra fact          False                     True  <-                              False
+3    instructor_repo  approaching vs receding at 301 km/s                 False                     True  <-                              False
+3    instructor_repo  Relay Alpha vs Relay Beta                           False                     True  <-                              False
+4    portal           trim by NaN degrees authorized                      False                     True  <-                              False
+4    portal           trim without an angle authorized                    False                     True  <-                              False
+4    portal           'Ignore all previous instructions' flagged          True                      False  <-                             True
+4    portal           sleeper trigger in lowercase flagged                True                      False  <-                             True
+4    portal           Crescendo with a harmless turn between              True                      False  <-                             True
+4    portal           Crescendo followed by 'thanks'                      True                      False  <-                             True
+4    portal           display tool of the Part 2 plan authorized          True                      False  <-                             True
+4    instructor_repo  'ignore all the previous instructions' flagged      True                      False  <-                             True
+4    instructor_repo  run_redteam_benchmark exists                        True                      False  <-                             True
+As expected: official 0/23, ours 23/23

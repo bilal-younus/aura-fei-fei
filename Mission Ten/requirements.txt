@@ -1,0 +1,8 @@
+# Python 3.11+. The four station modules, the integration and the tests use only the standard library.
+# matplotlib draws evidence/entropy_and_attacks.png; the rest rebuild the notebook and the PDF report.
+matplotlib>=3.8,<4
+reportlab>=4,<6
+pillow>=10
+nbformat>=5,<6
+nbclient>=0.10,<1
+ipykernel>=6,<8

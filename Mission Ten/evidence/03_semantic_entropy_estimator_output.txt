@@ -1,0 +1,30 @@
+$ python semantic_entropy_estimator.py   (both official verification harnesses, unchanged)
+========================================================================
+MISSION 10 - PART 3: DATA & PAYLOAD SPECIALIST VERIFICATION
+Module: semantic_entropy_estimator.py (Farquhar et al., Nature 2024)
+========================================================================
+[CASE 1 - SYNONYM PARAPHRASES] H_lex=2.0 bits | SE=0.0 bits | PROCEED_GROUNDED_CONSENSUS
+[CASE 2 - VOID CONFABULATION] Clusters=3 | SE=1.5 bits | ABSTAIN_HIGH_SEMANTIC_ENTROPY
+[PASS] All Data & Payload Specialist Semantic Entropy assertions verified!
+
+[Case 1: Consistent Paraphrases] Clusters=1 | SE=0.0 nats | NaiveLexical=1.3801 nats | Decision=CONFIDENT_COMMIT
+[Case 2: Epistemic Confabulation] Clusters=4 | SE=1.3863 nats | Decision=ABSTAIN_EPISTEMIC_UNCERTAINTY
+[PASS] Part 3 Semantic Entropy Estimator verified successfully!
+
+$ extended demo
+  paraphrase    a=>b True  b=>a True  -> same cluster
+  extra claim   a=>b True  b=>a False -> separate
+  swapped name  a=>b False b=>a False -> separate
+  antonym       a=>b False b=>a False -> separate
+  number        a=>b False b=>a False -> separate
+  negation      a=>b False b=>a False -> separate
+Gates for K = 8 (cluster sizes: bits / nats, portal SE > 0.85 bits, repository SE >= 0.85 nats):
+  8          0.000 / 0.000   portal commit   repository commit  
+  7+1        0.544 / 0.377   portal commit   repository commit  
+  6+2        0.811 / 0.562   portal commit   repository commit  
+  5+3        0.954 / 0.662   portal abstain  repository commit    <- disagree
+  4+4        1.000 / 0.693   portal abstain  repository commit    <- disagree
+  6+1+1      1.061 / 0.736   portal abstain  repository commit    <- disagree
+  5+2+1      1.299 / 0.900   portal abstain  repository abstain 
+  4+3+1      1.406 / 0.974   portal abstain  repository abstain 
+  4+2+2      1.500 / 1.040   portal abstain  repository abstain 

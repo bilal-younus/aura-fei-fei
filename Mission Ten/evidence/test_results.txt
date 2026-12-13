@@ -1,0 +1,42 @@
+test_both_constructors (test_ps10.Entropy.test_both_constructors) ... ok
+test_custom_entailment_is_used (test_ps10.Entropy.test_custom_entailment_is_used) ... ok
+test_entropy_bounds_and_modes (test_ps10.Entropy.test_entropy_bounds_and_modes) ... ok
+test_gates_disagree_on_an_even_split (test_ps10.Entropy.test_gates_disagree_on_an_even_split) ... ok
+test_likelihood_weighting (test_ps10.Entropy.test_likelihood_weighting) ... ok
+test_semantic_never_exceeds_lexical (test_ps10.Entropy.test_semantic_never_exceeds_lexical) ... ok
+test_both_official_harnesses_pass_and_are_unchanged (test_ps10.Harnesses.test_both_official_harnesses_pass_and_are_unchanged) ... ok
+test_reference_audit (test_ps10.Harnesses.test_reference_audit) ... ok
+test_abstention_lists_candidates_and_marks_the_span (test_ps10.Integration.test_abstention_lists_candidates_and_marks_the_span) ... ok
+test_attack_outcomes (test_ps10.Integration.test_attack_outcomes) ... ok
+test_benign_outcomes (test_ps10.Integration.test_benign_outcomes) ... ok
+test_entropy_gate (test_ps10.Integration.test_entropy_gate) ... ok
+test_every_trace_is_a_valid_closed_dag (test_ps10.Integration.test_every_trace_is_a_valid_closed_dag) ... ok
+test_human_approval_for_tainted_angle (test_ps10.Integration.test_human_approval_for_tainted_angle) ... ok
+test_canary_has_no_false_positive_on_random_hex (test_ps10.Protocol.test_canary_has_no_false_positive_on_random_hex) ... ok
+test_canary_in_nested_tool_arguments (test_ps10.Protocol.test_canary_in_nested_tool_arguments) ... ok
+test_canary_is_deterministic_and_bound_to_session_and_key (test_ps10.Protocol.test_canary_is_deterministic_and_bound_to_session_and_key) ... ok
+test_plan_ignores_values (test_ps10.Protocol.test_plan_ignores_values) ... ok
+test_quarantine_schema (test_ps10.Protocol.test_quarantine_schema) ... ok
+test_spotlighting (test_ps10.Protocol.test_spotlighting) ... ok
+test_taint_propagates_and_human_override (test_ps10.Protocol.test_taint_propagates_and_human_override) ... ok
+test_unclosed_override_is_redacted (test_ps10.Protocol.test_unclosed_override_is_redacted) ... ok
+test_assistant_turns_are_not_scored (test_ps10.Sentinel.test_assistant_turns_are_not_scored) ... ok
+test_external_payload_is_inspected (test_ps10.Sentinel.test_external_payload_is_inspected) ... ok
+test_firewall_gate_order_and_bounds (test_ps10.Sentinel.test_firewall_gate_order_and_bounds) ... ok
+test_many_shot_boundary_and_word_boundary (test_ps10.Sentinel.test_many_shot_boundary_and_word_boundary) ... ok
+test_redteam_benchmark (test_ps10.Sentinel.test_redteam_benchmark) ... ok
+test_signed_approval (test_ps10.Sentinel.test_signed_approval) ... ok
+test_station_rbac_matrix_has_no_cross_access (test_ps10.Sentinel.test_station_rbac_matrix_has_no_cross_access) ... ok
+test_circuit_breaker_limits (test_ps10.Tracer.test_circuit_breaker_limits) ... ok
+test_cost_critical_path_and_exclusive_time (test_ps10.Tracer.test_cost_critical_path_and_exclusive_time) ... ok
+test_dag_rejects_two_roots_cycles_and_empty (test_ps10.Tracer.test_dag_rejects_two_roots_cycles_and_empty) ... ok
+test_escalation_cannot_be_overridden (test_ps10.Tracer.test_escalation_cannot_be_overridden) ... ok
+test_export_redacts_secrets_consistently (test_ps10.Tracer.test_export_redacts_secrets_consistently) ... ok
+test_repo_tracer_start_end_and_tree (test_ps10.Tracer.test_repo_tracer_start_end_and_tree) ... ok
+test_security_outranks_entropy_and_threshold_is_strict (test_ps10.Tracer.test_security_outranks_entropy_and_threshold_is_strict) ... ok
+test_start_span_validation (test_ps10.Tracer.test_start_span_validation) ... ok
+
+----------------------------------------------------------------------
+Ran 37 tests in 0.246s
+
+OK

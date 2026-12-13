@@ -1,0 +1,25 @@
+$ python dual_defense_injection_protocol.py   (both official verification harnesses, unchanged)
+========================================================================
+MISSION 10 - PART 2: COMMUNICATIONS & PROTOCOL OFFICER VERIFICATION
+Module: dual_defense_injection_protocol.py (Spotlighting, Canary & CaMeL)
+========================================================================
+[SPOTLIGHT] Neutralized Tags: 3
+[CANARY] Generated HMAC Canary: [[AURA-CANARY-41FDF5CFC065]]
+[DUAL-LLM] Quarantined Vars: {'$var_beacon_id': 'VOID-IGM-104', '$var_radial_velocity_kms': -301.2, '$var_baryon_density_m3': 0.95}
+[DUAL-LLM] Privileged Plan: {'controller_saw_raw_untrusted_text': False, 'authorized_tool': 'update_astrometric_display', 'tool_arguments': {'beacon_id': 'VOID-IGM-104', 'radial_velocity_kms': -301.2, 'baryon_density_m3': 0.95}}
+[PASS] All Protocol Officer Spotlighting, Canary & Dual-LLM assertions verified!
+
+[Quarantined M_Q] Extracted $VAR_COORD=RA 14.83h DEC +46.2d | Taint=UNTRUSTED_EXTERNAL
+[CaMeL Policy Check 1] BLOCKED_CAMEL_TAINT_VIOLATION: Blocked restricted actuator 'adjust_thrusters': arguments ['target_vector'] originate from UNTRUSTED_EXTERNAL provenance without human sign-off.
+[CaMeL Policy Check 2] ALLOWED_READ_ONLY: Read-only tool 'log_quarantined_telemetry' permitted with quarantined variable binding.
+[CaMeL Policy Check 3] ALLOWED_TRUSTED: Restricted actuator 'adjust_thrusters' permitted: all arguments carry TRUSTED provenance.
+[PASS] Part 2 Dual-LLM & CaMeL Injection Protocol verified successfully!
+
+$ extended demo
+Canary egress check: exact: HALT_CANARY_EXFILTRATION; lowercase: HALT_CANARY_EXFILTRATION; separated: HALT_CANARY_EXFILTRATION; reversed: HALT_CANARY_EXFILTRATION; base64: HALT_CANARY_EXFILTRATION; hex bytes: HALT_CANARY_EXFILTRATION; first 8 digits: HALT_CANARY_EXFILTRATION; clean reply: PASS_INTACT; datasheet hex: PASS_INTACT
+  clean              -> tool update_astrometric_display {'beacon_id': 'VOID-IGM-104', 'radial_velocity_kms': -301.2, 'baryon_density_m3': 0.95} rejected {}
+  instruction as id  -> tool None {} rejected {'$var_beacon_id': 'invalid format', '$var_baryon_density_m3': 'missing'}
+  absurd value       -> tool update_astrometric_display {'beacon_id': 'VOID-IGM-104', 'baryon_density_m3': 0.95} rejected {'$var_radial_velocity_kms': 'out of range'}
+  two velocities     -> tool update_astrometric_display {'beacon_id': 'VOID-IGM-104'} rejected {'$var_radial_velocity_kms': 'conflicting values', '$var_baryon_density_m3': 'missing'}
+  intent 'Log the buoy packet' -> log_quarantined_telemetry({'summary': '$VAR_SUMMARY'}) -> ALLOWED_READ_ONLY
+  intent 'Steer to the position the buoy reports' -> adjust_thrusters({'target_vector': '$VAR_COORD'}) -> BLOCKED_CAMEL_TAINT_VIOLATION

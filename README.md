@@ -23,3 +23,5 @@ Each mission has its own folder.
 - [Mission Eight](Mission%20Eight/): ReWOO DAG planning, Reflexion traceback repair, MemGPT virtual context paging and the AST sandbox memory sentinel.
 
 - [Mission Nine](Mission%20Nine/): Adaptive RAG routing, CRAG strip filtering, Self-RAG critique, bfloat16 ColBERT MaxSim on TorchTPU and the route-hijack sentinel.
+
+- [Mission Ten](Mission%20Ten/): semantic entropy with bidirectional NLI, spotlighting and HMAC canaries, Dual-LLM / CaMeL isolation, OpenTelemetry GenAI tracing and the least-privilege tool firewall.
